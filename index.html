@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supplax Tile Installer - 3D Project Estimator</title>
+  <title>Supplax Tile Installer — 3D Project Estimator (2027 Labor Only)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter Font -->
@@ -64,6 +64,7 @@
     .work-row.checked-amber { background-color: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.45); }
     .work-row.checked-rose { background-color: rgba(244, 63, 94, 0.09); border-color: rgba(244, 63, 94, 0.48); }
     .work-row.checked-cyan { background-color: rgba(6, 182, 212, 0.09); border-color: rgba(6, 182, 212, 0.48); }
+    .work-row.checked-blue { background-color: rgba(59, 130, 246, 0.11); border-color: rgba(59, 130, 246, 0.5); }
     .work-row.checked-orange { background-color: rgba(249, 115, 22, 0.10); border-color: rgba(249, 115, 22, 0.48); }
     .work-row.checked-emerald { background-color: rgba(16, 185, 129, 0.09); border-color: rgba(16, 185, 129, 0.45); }
 
@@ -76,10 +77,10 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- TOP ARCHITECTURAL STUDIO HEADER -->
+  <!-- TOP EXECUTIVE HEADER -->
   <header class="bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/90 sticky top-0 z-30">
     <div class="max-w-[1720px] mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-      <!-- Brand (Restored Original Clean Amber/Orange Stacked-Layers Icon) -->
+      <!-- Brand: Original Clean Orange Stacked-Layers Icon -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20">
           <svg width="20" height="20" class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
@@ -93,7 +94,7 @@
             Supplax Tile Installer <span class="text-amber-400 font-bold">— 3D Project Estimator</span>
           </h1>
           <p class="text-[11px] text-slate-400">
-            Архітектурна 3D-студія • <span class="text-slate-200 font-semibold">Labor Only</span> • Старт з порожньої кімнати ($0)
+            3D Project Estimator • <span class="text-slate-200 font-semibold">Labor Only 2027</span> • 10 US Cities
           </p>
         </div>
       </div>
@@ -106,16 +107,16 @@
             <optgroup label="Camp 1 — Стандарт (x1.00)">
               <option value="DEN">Denver (DEN) — x1.00</option>
               <option value="CHI">Chicago (CHI) — x1.00</option>
-              <option value="ATL">Atlanta (ATL) — x1.00</option>
               <option value="DAL">Dallas (DAL) — x1.00</option>
+              <option value="ATL">Atlanta (ATL) — x1.00</option>
               <option value="SAC">Sacramento (SAC) — x1.00</option>
             </optgroup>
-            <optgroup label="Camp 2 — Преміум (множник)">
-              <option value="SF">San Francisco (SF) — Преміум</option>
-              <option value="SD">San Diego (SD) — Преміум</option>
+            <optgroup label="Camp 2 — Преміум (x1.35 + Wedi / LA)">
               <option value="LA">Los Angeles (LA) — Преміум</option>
-              <option value="NY">New York (NY) — Преміум</option>
+              <option value="SD">San Diego (SD) — Преміум</option>
               <option value="DC">Washington D.C. (DC) — Преміум</option>
+              <option value="NY">New York (NY) — Преміум</option>
+              <option value="SF">San Francisco (SF) — Преміум</option>
             </optgroup>
           </select>
         </div>
@@ -126,12 +127,10 @@
           </span>
         </div>
 
-        <div id="camp2Controls" class="hidden items-center gap-2 pl-2 border-l border-slate-800">
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-            Camp 2 • x<span id="camp2BadgeVal">1.35</span>
+        <div id="camp2Badge" class="hidden items-center gap-1.5 pl-2 border-l border-slate-800">
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            Camp 2 • Преміум (x1.35 + Wedi / LA)
           </span>
-          <input id="camp2Slider" type="range" min="1.15" max="1.60" step="0.05" value="1.35" class="w-20" />
-          <input id="camp2Input" type="number" min="1.00" max="2.50" step="0.05" value="1.35" class="w-14 bg-slate-950 border border-slate-700 text-amber-300 text-xs font-bold rounded px-1.5 py-0.5 text-center" />
         </div>
       </div>
     </div>
@@ -143,9 +142,9 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Об'єкт:</span>
           <button type="button" data-preset="shower" class="preset-btn active whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Walk-in Shower</button>
           <button type="button" data-preset="tub" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Tub Surround</button>
-          <button type="button" data-preset="backsplash" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Kitchen Backsplash</button>
-          <button type="button" data-preset="bathroom" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Bathroom Floor</button>
           <button type="button" data-preset="lft" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">LFT Floor</button>
+          <button type="button" data-preset="bathroom" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Bathroom Floor</button>
+          <button type="button" data-preset="backsplash" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Kitchen Backsplash</button>
           <button type="button" data-preset="fireplace" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Fireplace</button>
         </div>
 
@@ -154,7 +153,7 @@
             Скинути ($0)
           </button>
           <button id="typicalSetBtn" type="button" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold text-amber-300 transition cursor-pointer">
-            Типовий набір
+            Типовий пресет
           </button>
         </div>
       </div>
@@ -164,20 +163,22 @@
   <!-- MAIN WORKSPACE -->
   <main class="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-    <!-- LEFT SIDEBAR: PRICE + DYNAMIC LOGICAL WORK CHECKLIST -->
+    <!-- LEFT SIDEBAR: PRICE + DYNAMIC PROJECT CONTROLS + WORK CHECKLIST -->
     <aside class="lg:col-span-4 xl:col-span-4 space-y-3 order-2 lg:order-1">
 
       <!-- Prominent Client Price Card -->
       <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-amber-500/40 rounded-2xl p-5 shadow-2xl">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Орієнтовна ціна (Labor Only)</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Ціна клієнту (Labor Only)</span>
           <span id="selectedCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0 позицій</span>
         </div>
 
         <div id="totalPrice" class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-1.5">$0</div>
-        <p class="text-[11px] font-medium text-emerald-300/95 mt-1.5">
-          Ціна вже для клієнта (наша маржа мінімум 20%–25%)
-        </p>
+
+        <!-- Internal Manager Payout Hint (NEVER copied to client quote) -->
+        <div id="payoutHint" class="text-[11px] font-semibold text-emerald-300/95 mt-1.5">
+          Орієнтир майстру (−20% / −25%): $0 – $0
+        </div>
         <p id="campNote" class="text-[10px] text-slate-400 mt-0.5">
           Denver (DEN) • Camp 1 (x1.00) • Walk-in Shower
         </p>
@@ -187,47 +188,146 @@
           <svg width="16" height="16" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
-          Скопіювати квоту (SMS / Email)
+          <span id="copyBtnLabel">Скопіювати SMS</span>
         </button>
       </section>
 
-      <!-- Dynamic Logical Work Selection List -->
-      <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 id="workListHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Роботи: Walk-in Shower</h2>
-          <span class="text-[10px] text-slate-400">Клік додає шар у 3D</span>
+      <!-- Dynamic Logical Work Selection Panel -->
+      <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <!-- Project Title + Adjustable Sq.Ft Input -->
+        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+          <div>
+            <h2 id="workListHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-100">Walk-in Shower</h2>
+            <p id="workListSub" class="text-[10px] text-slate-400">Оберіть роботи — шари одразу з'являться у 3D</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1">
+            <span class="text-[10px] font-bold text-slate-400">Площа:</span>
+            <input id="projectSqftInput" type="number" min="10" max="3000" step="5" value="120"
+              class="w-14 bg-transparent text-right text-xs font-extrabold text-amber-400 outline-none" />
+            <span class="text-[10px] text-slate-400">sq.ft</span>
+          </div>
         </div>
 
-        <!-- Floor Tile Format Switcher (Visible ONLY on LFT Floor) -->
-        <div id="floorFormatBox" class="hidden rounded-xl bg-slate-950/90 border border-amber-500/30 p-2.5 space-y-2">
+        <!-- Tier Toggle: Standard vs Premium (Wedi / LA) for Shower, Tub, Fireplace -->
+        <div id="tierToggleBox" class="hidden rounded-xl bg-slate-950/90 border border-blue-500/35 p-2.5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-amber-300">Формат плитки (LFT Floor)</span>
-            <span class="text-[10px] text-slate-400">Оберіть розмір плитки</span>
+            <span id="tierToggleTitle" class="text-[11px] font-bold text-blue-300">Тариф монтажу (Camp 2)</span>
+            <span id="tierToggleHint" class="text-[10px] text-slate-400">Стандарт vs Преміум</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button id="fmtBtn12x24" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
-              <div class="text-xs font-extrabold">12×24 in</div>
-              <div class="text-[10px] opacity-80"><span id="fmtRate12x24">$9</span> / sq. ft.</div>
+            <button id="tierBtnStd" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+              <div id="tierStdTitle" class="text-xs font-extrabold">Стандарт</div>
+              <div id="tierStdSub" class="text-[10px] opacity-80">DensShield + RedGard</div>
             </button>
-            <button id="fmtBtn24x48" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
-              <div class="text-xs font-extrabold">24×48 in</div>
-              <div class="text-[10px] opacity-80"><span id="fmtRate24x48">$13</span> / sq. ft.</div>
+            <button id="tierBtnPrem" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+              <div id="tierPremTitle" class="text-xs font-extrabold">Преміум (Wedi)</div>
+              <div id="tierPremSub" class="text-[10px] opacity-80">Wedi + Shimming Studs</div>
             </button>
           </div>
         </div>
 
-        <div id="workList" class="space-y-2">
-          <!-- Rendered dynamically per project -->
+        <!-- Wall Substrate Toggle (Standard Mode for Walk-in Shower & Tub Surround) -->
+        <div id="wallSubBox" class="hidden rounded-xl bg-slate-950/90 border border-rose-500/35 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-rose-300">Стінова основа (Стандарт)</span>
+            <span id="wallSubHint" class="text-[10px] text-slate-400">3D-шари та квота</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="wallBtnGoBoard" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+              <div class="text-xs font-extrabold">GoBoard / DensShield</div>
+              <div class="text-[10px] opacity-80">+ RedGard (2 coats)</div>
+            </button>
+            <button id="wallBtnDurock" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+              <div class="text-xs font-extrabold">Durock (1/2")</div>
+              <div class="text-[10px] opacity-80">+ RedGard (CHI / ATL)</div>
+            </button>
+          </div>
         </div>
+
+        <!-- Bathroom Floor Substrate Toggle (3 Options, Default = Concrete Slab) -->
+        <div id="bathSubBox" class="hidden rounded-xl bg-slate-950/90 border border-cyan-500/35 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-cyan-300">Основа підлоги (Bathroom Floor)</span>
+            <span class="text-[10px] text-slate-400">3D-шари + тариф</span>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5">
+            <button id="bathBtnConcrete" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer flex items-center justify-between">
+              <div>
+                <div class="text-xs font-extrabold">Concrete Slab (за замовч.)</div>
+                <div class="text-[10px] opacity-80">Concrete → Roll-on RedGard → Thinset → Tile</div>
+              </div>
+              <span id="bathPriceConcrete" class="text-[10px] font-extrabold shrink-0 ml-2">$1,400</span>
+            </button>
+            <button id="bathBtnWoodDurock" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer flex items-center justify-between">
+              <div>
+                <div class="text-xs font-extrabold">Wood — Durock + RedGard</div>
+                <div class="text-[10px] opacity-80">Wood → 1/4" Durock → RedGard → Tile (CHI / ATL)</div>
+              </div>
+              <span id="bathPriceWoodDurock" class="text-[10px] font-extrabold shrink-0 ml-2">$1,500</span>
+            </button>
+            <button id="bathBtnWoodDitra" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer flex items-center justify-between">
+              <div>
+                <div class="text-xs font-extrabold">Wood — Schluter-DITRA</div>
+                <div class="text-[10px] opacity-80">Wood → Orange Schluter-DITRA → Thinset → Tile</div>
+              </div>
+              <span id="bathPriceWoodDitra" class="text-[10px] font-extrabold shrink-0 ml-2">$1,500</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LFT Floor Controls: Tile Size (Camp 1 pricing + 3D grid) & Subfloor Type (Camp 2 direct rates) -->
+        <div id="lftControlsBox" class="hidden space-y-2">
+          <!-- Subfloor Type Toggle (Shown in Camp 2 for direct rates) -->
+          <div id="lftSubfloorBox" class="hidden rounded-xl bg-slate-950/90 border border-amber-500/35 p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-amber-300">Тип основи (Camp 2 — прямий тариф)</span>
+              <span class="text-[10px] text-slate-400">Без x1.35</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="subBtnConcrete" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+                <div class="text-xs font-extrabold">Бетон (Concrete)</div>
+                <div class="text-[10px] opacity-80">$15.00/sf • roll-on</div>
+              </button>
+              <button id="subBtnWood" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+                <div class="text-xs font-extrabold">Дерево (Wood)</div>
+                <div class="text-[10px] opacity-80">$17.50/sf • uncoupling</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tile Size Toggle (Pricing in Camp 1, 3D visual grid in both camps) -->
+          <div class="rounded-xl bg-slate-950/90 border border-slate-700/80 p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-200">Формат плитки (3D-сітка)</span>
+              <span id="lftSizeHint" class="text-[10px] text-slate-400">Тариф Camp 1</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="fmtBtn12x24" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+                <div class="text-xs font-extrabold">12×24 in</div>
+                <div id="fmtRate12x24" class="text-[10px] opacity-80">$13.50 / sq.ft</div>
+              </button>
+              <button id="fmtBtn24x48" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+                <div class="text-xs font-extrabold">24×48 in</div>
+                <div id="fmtRate24x48" class="text-[10px] opacity-80">$15.00 / sq.ft</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Task Checkboxes -->
+        <div id="workList" class="space-y-2"></div>
       </section>
 
-      <!-- Live English Quote Preview -->
+      <!-- Live English Quote Preview with SMS / Email Tabs -->
       <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4">
-        <div class="flex justify-between items-center mb-1.5">
-          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Текст квоти (EN)</h3>
-          <span class="text-[10px] text-slate-500">24h / 72h curing</span>
+        <div class="flex justify-between items-center gap-2 mb-2.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Текст квоти (EN)</h3>
+          <div class="flex items-center gap-1 bg-slate-950 border border-slate-800 rounded-lg p-0.5">
+            <button id="tabSMS" type="button" class="px-2.5 py-1 rounded-md text-[10px] font-extrabold transition cursor-pointer bg-amber-500 text-slate-950">SMS</button>
+            <button id="tabEmail" type="button" class="px-2.5 py-1 rounded-md text-[10px] font-bold transition cursor-pointer text-slate-400 hover:text-white">Email</button>
+          </div>
         </div>
-        <pre id="quotePreview" class="text-[10px] leading-relaxed font-sans whitespace-pre-wrap bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-300 max-h-44 overflow-y-auto"></pre>
+        <pre id="quotePreview" class="text-[10px] leading-relaxed font-sans whitespace-pre-wrap bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-300 max-h-60 overflow-y-auto"></pre>
       </section>
     </aside>
 
@@ -240,10 +340,10 @@
         <div class="absolute top-3 left-3 pointer-events-none bg-slate-950/80 backdrop-blur-md border border-slate-700/70 rounded-xl px-3.5 py-2.5 max-w-[75%]">
           <div class="text-xs sm:text-sm font-extrabold text-amber-400 flex items-center gap-2 flex-wrap">
             <span id="viewportTitle">Walk-in Shower</span>
-            <span id="viewportCityPill" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 border border-slate-700 font-bold">DEN x1.00</span>
+            <span id="viewportCityPill" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 border border-slate-700 font-bold">DEN • Camp 1</span>
             <span id="viewportShellBadge" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/90 text-amber-300 border border-amber-500/30 font-semibold">Чорнова кімната ($0)</span>
           </div>
-          <div class="text-[10px] text-slate-300 mt-1" id="viewportSubtitle">Порожня чорнова оболонка — оберіть роботи зліва, щоб додати шари у 3D</div>
+          <div class="text-[10px] text-slate-300 mt-1" id="viewportSubtitle">Порожня чорнова оболонка — оберіть роботи зліва або натисніть «Типовий пресет»</div>
         </div>
 
         <!-- Top-Right Reset Camera Button -->
@@ -258,9 +358,9 @@
         <!-- Bottom-Left Active Layers Legend -->
         <div class="absolute bottom-14 left-3 pointer-events-none bg-slate-950/80 backdrop-blur-md border border-slate-700/70 rounded-xl px-3 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-300">
           <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-800 border border-amber-600/60"></span>Bare Shell</span>
-          <span class="flex items-center gap-1.5" id="legThinset" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Thinset</span>
-          <span class="flex items-center gap-1.5" id="legGoBoard" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span>GoBoard</span>
-          <span class="flex items-center gap-1.5" id="legRedGard" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>RedGard</span>
+          <span class="flex items-center gap-1.5" id="legWedi" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500"></span>Wedi Board</span>
+          <span class="flex items-center gap-1.5" id="legRedGard" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>DensShield + RedGard</span>
+          <span class="flex items-center gap-1.5" id="legPrep" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Prep / Membrane</span>
           <span class="flex items-center gap-1.5" id="legHeat" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>Ditra-Heat</span>
           <span class="flex items-center gap-1.5" id="legTile" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-stone-200 border border-slate-400"></span>Tile</span>
         </div>
@@ -283,7 +383,7 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-2xl hidden z-50">
-    Квоту скопійовано в буфер обміну!
+    Скопійовано!
   </div>
 
   <script>
@@ -291,112 +391,228 @@
       'use strict';
 
       // ==========================================
-      // 1. CITIES & DYNAMIC PROJECT PRESETS
+      // 1. REGIONAL GRID (10 US CITIES, 2 CAMPS)
       // ==========================================
       const CITIES = {
         DEN: { name: 'Denver (DEN)', camp: 1 },
         CHI: { name: 'Chicago (CHI)', camp: 1 },
-        ATL: { name: 'Atlanta (ATL)', camp: 1 },
         DAL: { name: 'Dallas (DAL)', camp: 1 },
+        ATL: { name: 'Atlanta (ATL)', camp: 1 },
         SAC: { name: 'Sacramento (SAC)', camp: 1 },
-        SF:  { name: 'San Francisco (SF)', camp: 2 },
-        SD:  { name: 'San Diego (SD)', camp: 2 },
         LA:  { name: 'Los Angeles (LA)', camp: 2 },
-        NY:  { name: 'New York (NY)', camp: 2 },
+        SD:  { name: 'San Diego (SD)', camp: 2 },
         DC:  { name: 'Washington D.C. (DC)', camp: 2 },
+        NY:  { name: 'New York (NY)', camp: 2 },
+        SF:  { name: 'San Francisco (SF)', camp: 2 },
       };
 
-      // Logical, project-specific work items (Camp 1 Labor-Only base rates)
-      const PRESETS = {
-        shower: {
-          name: 'Walk-in Shower',
-          items: [
-            { id: 'demo', label: 'Tile Demo', rate: 5.0, unit: 'sq. ft.', def: 95, step: 5, accent: 'amber', typical: true },
-            { id: 'wp', label: 'GoBoard / RedGard Waterproofing', rate: 4.0, unit: 'sq. ft.', def: 95, step: 5, accent: 'rose', typical: true },
-            { id: 'pan', label: 'Shower Pan', rate: 650, unit: 'flat', def: 1, step: 1, accent: 'amber', typical: true },
-            { id: 'niche', label: 'Shower Niche', rate: 250, unit: 'ea', def: 1, step: 1, accent: 'amber', typical: true },
-            { id: 'wallTile', label: 'Wall Tile', rate: 14.0, unit: 'sq. ft.', def: 95, step: 5, accent: 'amber', typical: true },
-            { id: 'mosaic', label: 'Mosaic Floor Tile', rate: 18.0, unit: 'sq. ft.', def: 18, step: 2, accent: 'amber', typical: true },
-            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 113, step: 5, accent: 'emerald', typical: true },
-          ],
-        },
-        tub: {
-          name: 'Tub Surround',
-          items: [
-            { id: 'demo', label: 'Tile Demo', rate: 5.0, unit: 'sq. ft.', def: 65, step: 5, accent: 'amber', typical: true },
-            { id: 'wp', label: 'GoBoard / RedGard Waterproofing', rate: 4.0, unit: 'sq. ft.', def: 65, step: 5, accent: 'rose', typical: true },
-            { id: 'niche', label: 'Shower Niche', rate: 250, unit: 'ea', def: 1, step: 1, accent: 'amber', typical: true },
-            { id: 'wallTile', label: 'Wall Tile', rate: 13.0, unit: 'sq. ft.', def: 65, step: 5, accent: 'amber', typical: true },
-            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 65, step: 5, accent: 'emerald', typical: true },
-          ],
-        },
-        backsplash: {
-          name: 'Kitchen Backsplash',
-          items: [
-            { id: 'demo', label: 'Tile Demo', rate: 4.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'amber', typical: false },
-            { id: 'thinset', label: 'Surface Prep / Thinset', rate: 3.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'amber', typical: true },
-            { id: 'backsplashTile', label: 'Backsplash Tile', rate: 16.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'amber', typical: true },
-            { id: 'grout', label: 'Grout (Затирка)', rate: 3.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'emerald', typical: true },
-          ],
-        },
-        bathroom: {
-          name: 'Bathroom Floor',
-          items: [
-            { id: 'demo', label: 'Tile Demo', rate: 4.0, unit: 'sq. ft.', def: 45, step: 5, accent: 'amber', typical: true },
-            { id: 'thinset', label: 'Thinset / Leveling', rate: 3.5, unit: 'sq. ft.', def: 45, step: 5, accent: 'amber', typical: false },
-            { id: 'ditra', label: 'Waterproofing / Uncoupling', rate: 4.5, unit: 'sq. ft.', def: 45, step: 5, accent: 'orange', typical: false },
-            { id: 'heat', label: 'Heated Floor (Ditra-Heat)', rate: 14.0, unit: 'sq. ft.', def: 40, step: 5, accent: 'orange', typical: false, note: '*Підключення термостата — окремо ліцензованим електриком.' },
-            { id: 'floorTile', label: 'Floor Tile', rate: 10.0, unit: 'sq. ft.', def: 45, step: 5, accent: 'amber', typical: true },
-            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 45, step: 5, accent: 'emerald', typical: true },
-            { id: 'toilet', label: 'Toilet R&R', rate: 175, unit: 'flat', def: 1, step: 1, accent: 'amber', typical: true },
-          ],
-        },
-        lft: {
-          name: 'LFT Floor',
-          hasFormatToggle: true,
-          defaultFormat: '24x48',
-          items: [
-            { id: 'demo', label: 'Tile Demo', rate: 4.0, unit: 'sq. ft.', def: 180, step: 10, accent: 'amber', typical: false },
-            { id: 'thinset', label: 'Thinset / Leveling', rate: 4.0, unit: 'sq. ft.', def: 180, step: 10, accent: 'amber', typical: false },
-            { id: 'ditra', label: 'Uncoupling / Ditra', rate: 4.5, unit: 'sq. ft.', def: 180, step: 10, accent: 'orange', typical: false },
-            { id: 'heat', label: 'Heated Floor (Ditra-Heat)', rate: 14.0, unit: 'sq. ft.', def: 160, step: 10, accent: 'orange', typical: false, note: '*Підключення термостата — окремо ліцензованим електриком.' },
-            { id: 'floorTile', label: 'LFT Floor Tile', rate: 13.0, unit: 'sq. ft.', def: 180, step: 10, accent: 'amber', typical: true, dynamicFloorRate: true },
-            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 180, step: 10, accent: 'emerald', typical: true },
-          ],
-        },
-        fireplace: {
-          name: 'Fireplace',
-          items: [
-            { id: 'thinset', label: 'Surface Prep / Cement Board', rate: 4.0, unit: 'sq. ft.', def: 60, step: 5, accent: 'cyan', typical: true },
-            { id: 'fireplaceTile', label: 'Fireplace Surround Tile', rate: 18.0, unit: 'sq. ft.', def: 60, step: 5, accent: 'amber', typical: true },
-            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 60, step: 5, accent: 'emerald', typical: true },
-          ],
-        },
+      const PROJECT_META = {
+        shower:     { name: 'Walk-in Shower',     ukName: 'Душова під ключ',     defSqft: 120, hasTier: true,  tierType: 'wedi' },
+        tub:        { name: 'Tub Surround',       ukName: 'Стіни навколо ванни', defSqft: 90,  hasTier: true,  tierType: 'wedi' },
+        lft:        { name: 'LFT Floor',          ukName: 'Підлога LFT',         defSqft: 350, hasTier: false },
+        bathroom:   { name: 'Bathroom Floor',     ukName: 'Мала ванна',          defSqft: 60,  hasTier: false },
+        backsplash: { name: 'Kitchen Backsplash', ukName: 'Кухонний фартух',     defSqft: 35,  hasTier: false },
+        fireplace:  { name: 'Fireplace',          ukName: 'Камін / Акцентна стіна', defSqft: 70, hasTier: true, tierType: 'la' },
       };
 
       const state = {
         city: 'DEN',
-        camp2Mult: 1.35,
         preset: 'shower',
-        floorFormat: '12x24', // '12x24' ($9) or '24x48' ($13)
+        sqft: 120,
+        tier: 'standard', // 'standard' | 'premium'
+        wallSub: 'goboard', // 'goboard' | 'durock'
+        bathSub: 'concrete', // 'concrete' | 'wood_durock' | 'wood_ditra'
+        lftSize: '12x24', // '12x24' | '24x48'
+        lftSubfloor: 'concrete', // 'concrete' | 'wood'
+        quoteMode: 'sms', // 'sms' | 'email'
         explode: 0,
-        selected: {}, // { [itemId]: { checked: boolean, qty: number } }
+        checked: {}, // { [taskId]: boolean }
       };
 
       const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
-      const getMult = () => (CITIES[state.city].camp === 2 ? state.camp2Mult : 1.0);
-      const isOn = (id) => Boolean(state.selected[id] && state.selected[id].checked);
-      const getItemBaseRate = (it) => (it.dynamicFloorRate ? (state.floorFormat === '24x48' ? 13.0 : 9.0) : it.rate);
-
-      function resetSelectedToZero() {
-        state.selected = {};
-        PRESETS[state.preset].items.forEach((it) => {
-          state.selected[it.id] = { checked: false, qty: 0 };
-        });
-      }
+      const getCamp = () => CITIES[state.city].camp;
+      const isPremActive = () => getCamp() === 2 && PROJECT_META[state.preset].hasTier && state.tier === 'premium';
+      const isChiOrAtl = () => state.city === 'CHI' || state.city === 'ATL';
 
       // ==========================================
-      // 2. 1024x1024 PROCEDURAL PBR TEXTURES
+      // 2. EXACT 2027 PROJECT-SPECIFIC TASK LISTS
+      // ==========================================
+      function getTasksForCurrentState() {
+        const camp = getCamp();
+        const m = camp === 2 ? 1.35 : 1.0;
+        const sf = state.sqft;
+        const prem = isPremActive();
+
+        // A. WALK-IN SHOWER (default 120 sq.ft)
+        if (state.preset === 'shower') {
+          if (prem) {
+            return [
+              {
+                id: 'wediPkg',
+                label: 'Wedi Full System Package',
+                enLabel: 'Full Wedi System + shimmed plumb & square studs, custom sloped pan, curb, 24-hour flood test, built-in 20×12 niche, wall tile, mosaic floor, grout & 100% silicone',
+                sub: 'Фіксований пакет Camp 2 (Wedi + Shimming Studs + Niche 20×12)',
+                price: 5500,
+                accent: 'blue',
+                typical: true,
+              },
+              {
+                id: 'demo',
+                label: 'Full Demolition (Демонтаж під Wedi)',
+                enLabel: 'Full demolition & framing exposure',
+                sub: '+$2,000 фікс (Camp 2 Wedi)',
+                price: 2000,
+                accent: 'amber',
+                typical: true,
+              },
+            ];
+          }
+          const wpLabel = state.wallSub === 'durock'
+            ? 'Waterproofing & Prep (1/2" Durock + RedGard)'
+            : 'Waterproofing & Prep (GoBoard / DensShield + RedGard)';
+          const wpEn = state.wallSub === 'durock'
+            ? '1/2" Durock cement board (taped & mudded seams) + 2 coats RedGard waterproofing'
+            : 'GoBoard / DensShield backer board + 2 coats RedGard waterproofing';
+          return [
+            { id: 'demo', label: 'Demo (Демонтаж старої плитки)', enLabel: 'Old shower tile & substrate demolition', sub: '$' + (3.5 * m).toFixed(2) + '/sq.ft', price: sf * 3.5 * m, accent: 'amber', typical: true },
+            { id: 'wp', label: wpLabel, enLabel: wpEn, sub: '$' + ((400 / 120) * m).toFixed(2) + '/sq.ft', price: sf * (400 / 120) * m, accent: 'rose', typical: true },
+            { id: 'pan', label: 'Shower Pan, Curb & 24h Flood Test', enLabel: 'Custom sloped pan, curb & 24-hour flood test', sub: fmt(1000 * m) + ' фікс', price: 1000 * m, accent: 'amber', typical: true },
+            { id: 'tile', label: 'Tile Installation (Walls 12×24 + Floor Mosaic)', enLabel: 'Wall tile & mosaic floor installation', sub: '$' + ((1520 / 120) * m).toFixed(2) + '/sq.ft', price: sf * (1520 / 120) * m, accent: 'amber', typical: true },
+            { id: 'niche', label: 'Built-in Niche (20×12)', enLabel: 'Built-in shower niche (20×12)', sub: fmt(210 * m) + ' фікс', price: 210 * m, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout & 100% Silicone', enLabel: 'Grout & 100% silicone application', sub: '$' + (1.0 * m).toFixed(2) + '/sq.ft', price: sf * 1.0 * m, accent: 'emerald', typical: true },
+          ];
+        }
+
+        // B. TUB SURROUND (default 90 sq.ft)
+        if (state.preset === 'tub') {
+          if (prem) {
+            return [
+              {
+                id: 'wediPkg',
+                label: 'Wedi Full System Package',
+                enLabel: 'Wedi System + shimmed plumb & square studs, built-in 20×12 niche, wall tile, edge profiles, grout & 100% silicone along tub joint & corners',
+                sub: 'Фіксований пакет Camp 2 (Wedi + Shimming Studs + Niche 20×12)',
+                price: 4400,
+                accent: 'blue',
+                typical: true,
+              },
+              {
+                id: 'demo',
+                label: 'Full Demolition & Tub Protection',
+                enLabel: 'Full demolition & tub protection',
+                sub: '+$1,500 фікс (Camp 2 Wedi)',
+                price: 1500,
+                accent: 'amber',
+                typical: true,
+              },
+            ];
+          }
+          const wpLabel = state.wallSub === 'durock'
+            ? 'Waterproofing & Prep (1/2" Durock + RedGard)'
+            : 'Waterproofing & Prep (GoBoard / DensShield + RedGard)';
+          const wpEn = state.wallSub === 'durock'
+            ? '1/2" Durock cement board (taped & mudded seams) + 2 coats RedGard waterproofing'
+            : 'GoBoard / DensShield backer board + 2 coats RedGard waterproofing';
+          return [
+            { id: 'demo', label: 'Demo & Tub Protection', enLabel: 'Old tub surround demolition & tub protection', sub: '$' + (3.0 * m).toFixed(2) + '/sq.ft', price: sf * 3.0 * m, accent: 'amber', typical: true },
+            { id: 'wp', label: wpLabel, enLabel: wpEn, sub: '$' + (4.0 * m).toFixed(2) + '/sq.ft', price: sf * 4.0 * m, accent: 'rose', typical: true },
+            { id: 'tile', label: 'Wall Tile & Edge Profiles', enLabel: 'Wall tile installation & Schluter edge profiles', sub: '$' + ((1325 / 90) * m).toFixed(2) + '/sq.ft', price: sf * (1325 / 90) * m, accent: 'amber', typical: true },
+            { id: 'niche', label: 'Built-in Niche (20×12)', enLabel: 'Built-in tub niche (20×12)', sub: fmt(210 * m) + ' фікс', price: 210 * m, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout & 100% Silicone', enLabel: 'Grout & 100% silicone along tub joint & corners', sub: '$' + (1.5 * m).toFixed(2) + '/sq.ft', price: sf * 1.5 * m, accent: 'emerald', typical: true },
+          ];
+        }
+
+        // C. LFT FLOOR (default 350 sq.ft) — Direct Camp 2 rates, NO double grout charge
+        if (state.preset === 'lft') {
+          let tileRate = 13.5;
+          let tileLabel = 'LFT Floor Tile (' + (state.lftSize === '24x48' ? '24×48 in' : '12×24 in') + ')';
+          let tileEn = 'Precision layout, Lippage Tuning System (clips & wedges), LFT thinset, grout & perimeter expansion joints';
+          if (camp === 1) {
+            tileRate = state.lftSize === '24x48' ? 15.0 : 13.5;
+          } else {
+            tileRate = state.lftSubfloor === 'wood' ? 17.5 : 15.0;
+            const subTxt = state.lftSubfloor === 'wood' ? 'Wood + DITRA' : 'Concrete + roll-on membrane';
+            tileLabel = 'LFT Floor Tile (' + subTxt + ')';
+            tileEn = subTxt + '; precision layout & Lippage Tuning System (clips & wedges), LFT thinset, grout & perimeter expansion joints';
+          }
+          const demoRate = camp === 2 ? 4.05 : 3.0;
+          const levelRate = camp === 2 ? 4.75 : 3.5;
+          const heatRate = camp === 2 ? 8.1 : 6.0;
+
+          return [
+            { id: 'demo', label: 'Demo (Демонтаж старої підлоги)', enLabel: 'Old floor demolition & debris removal', sub: '$' + demoRate.toFixed(2) + '/sq.ft', price: sf * demoRate, accent: 'amber', typical: false },
+            { id: 'level', label: 'Self-Leveling (Вирівнювання)', enLabel: 'Self-leveling underlayment pour', sub: '$' + levelRate.toFixed(2) + '/sq.ft', price: sf * levelRate, accent: 'cyan', typical: false },
+            { id: 'heat', label: 'Ditra-Heat (Тепла підлога)', enLabel: 'Ditra-Heat radiant floor system', sub: '$' + heatRate.toFixed(2) + '/sq.ft', price: sf * heatRate, accent: 'orange', typical: false },
+            { id: 'tile', label: tileLabel, enLabel: tileEn, sub: '$' + tileRate.toFixed(2) + '/sq.ft (затирка включена)', price: sf * tileRate, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Затирка швів (Включено — $0)', enLabel: 'Grout & perimeter expansion joints (Included)', sub: 'Включено в тариф укладання (3D-перемикач)', price: 0, includedZero: true, accent: 'emerald', typical: true },
+          ];
+        }
+
+        // D. BATHROOM FLOOR (default 60 sq.ft + toilet) — 3 Substrate Options
+        if (state.preset === 'bathroom') {
+          const isWood = state.bathSub !== 'concrete';
+          const demoTotal = camp === 2 ? 400 : 300;
+          const prepTotal = camp === 2 ? (isWood ? 380 : 230) : (isWood ? 280 : 180);
+          const tileTotal = camp === 2 ? 880 : 680;
+          const toiletFix = 240;
+
+          const demoPrice = sf * (demoTotal / 60);
+          const prepPrice = sf * (prepTotal / 60);
+          const tilePrice = sf * (tileTotal / 60);
+
+          const prepLabel = state.bathSub === 'concrete'
+            ? 'Roll-on Crack Prevention Membrane (RedGard)'
+            : state.bathSub === 'wood_durock'
+              ? '1/4" Durock Cement Board + RedGard'
+              : 'Schluter-DITRA Uncoupling Mat';
+          const prepEn = state.bathSub === 'concrete'
+            ? 'Concrete slab prep + roll-on crack prevention membrane (RedGard)'
+            : state.bathSub === 'wood_durock'
+              ? 'Wood subfloor prep + 1/4" Durock cement board + RedGard waterproofing'
+              : 'Wood subfloor prep + Schluter-DITRA uncoupling membrane';
+
+          return [
+            { id: 'demo', label: 'Demo (Демонтаж старої підлоги)', enLabel: 'Old bathroom floor demolition', sub: '$' + (demoTotal / 60).toFixed(2) + '/sq.ft', price: demoPrice, accent: 'amber', typical: true },
+            { id: 'prep', label: prepLabel, enLabel: prepEn, sub: '$' + (prepTotal / 60).toFixed(2) + '/sq.ft', price: prepPrice, accent: state.bathSub === 'wood_ditra' ? 'orange' : 'rose', typical: true },
+            { id: 'tile', label: 'Floor Tile Installation (incl. grout)', enLabel: 'Floor tile installation, grout & perimeter silicone', sub: '$' + (tileTotal / 60).toFixed(2) + '/sq.ft', price: tilePrice, accent: 'amber', typical: true },
+            { id: 'toilet', label: 'Toilet R&R (with new wax ring)', enLabel: 'Toilet remove & reset (R&R) with new wax ring', sub: '$240 фікс', price: toiletFix, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout & Perimeter Silicone ($0)', enLabel: 'Grout & perimeter silicone (Included)', sub: 'Включено в тариф укладання (3D-перемикач)', price: 0, includedZero: true, accent: 'emerald', typical: true },
+          ];
+        }
+
+        // E. KITCHEN BACKSPLASH (default 35 sq.ft) — NO double grout charge
+        if (state.preset === 'backsplash') {
+          const tileRate = camp === 2 ? (975 / 35) : (650 / 35);
+          const demoFix = camp === 2 ? 600 : 450;
+          return [
+            { id: 'demo', label: 'Demo + Drywall Repair / Replacement', enLabel: 'Old backsplash removal + drywall repair / replacement', sub: '+' + fmt(demoFix) + ' фікс', price: demoFix, accent: 'amber', typical: true },
+            { id: 'tile', label: 'Backsplash Tile Installation (incl. grout)', enLabel: 'Countertop & cabinet protection, outlet/switch box extensions & cuts, tile setting, grout & 100% silicone along countertop', sub: '$' + tileRate.toFixed(2) + '/sq.ft', price: sf * tileRate, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Затирка швів (Включено — $0)', enLabel: 'Grout & 100% silicone along countertop (Included)', sub: 'Включено в тариф укладання (3D-перемикач)', price: 0, includedZero: true, accent: 'emerald', typical: true },
+          ];
+        }
+
+        // F. FIREPLACE / ACCENT WALL (default 70 sq.ft, 24x48)
+        if (state.preset === 'fireplace') {
+          if (prem) {
+            return [
+              { id: 'prep', label: 'Stud Shimming + HardieBacker', enLabel: 'Stud shimming plumb & square + HardieBacker fire-rated board', sub: '$' + (750 / 70).toFixed(2) + '/sq.ft (LA Premium)', price: sf * (750 / 70), accent: 'blue', typical: true },
+              { id: 'tile', label: 'Fireplace 24×48 Tile (LA Premium, incl. grout)', enLabel: 'Hearth, mantel & floor protection; 24×48 precision layout, leveling clips, mitered/trimmed edges & grout', sub: '$40.00/sq.ft', price: sf * 40.0, accent: 'amber', typical: true },
+            ];
+          }
+          const tileRate = camp === 2 ? (1795 / 70) : 19.0;
+          const prepRate = camp === 2 ? (380 / 70) : 4.0;
+          return [
+            { id: 'prep', label: 'Cement Board / HardieBacker Prep', enLabel: 'HardieBacker fire-rated board & surface prep', sub: '$' + prepRate.toFixed(2) + '/sq.ft', price: sf * prepRate, accent: 'cyan', typical: true },
+            { id: 'tile', label: 'Fireplace 24×48 Tile (incl. grout)', enLabel: 'Hearth, mantel & floor protection; 24×48 precision layout, leveling clips, mitered/trimmed edges & grout', sub: '$' + tileRate.toFixed(2) + '/sq.ft', price: sf * tileRate, accent: 'amber', typical: true },
+          ];
+        }
+        return [];
+      }
+
+      const isOn = (id) => Boolean(state.checked[id]);
+
+      // ==========================================
+      // 3. PROCEDURAL PBR TEXTURES (Three.js)
       // ==========================================
       const texCache = {};
       function getCached(key, builder) {
@@ -415,200 +631,135 @@
 
       function getOSBPBR() {
         return getCached('osb', () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
           ctx.fillStyle = '#9c7246'; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = '#707070'; bCtx.fillRect(0, 0, S, S);
           const tones = ['#b58957', '#8a6239', '#c49a68', '#78522d', '#a67b4d'];
-          for (let i = 0; i < 1600; i++) {
-            const x = (i * 197) % S, y = (i * 353) % S;
-            const w = 18 + (i % 46), h = 6 + (i % 14), ang = ((i % 7) - 3) * 0.28;
+          for (let i = 0; i < 900; i++) {
+            const x = (i * 137) % S, y = (i * 251) % S;
+            const w = 14 + (i % 34), h = 5 + (i % 10), ang = ((i % 7) - 3) * 0.28;
             ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
             ctx.fillStyle = tones[i % tones.length]; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
-            bCtx.save(); bCtx.translate(x, y); bCtx.rotate(ang);
-            bCtx.fillStyle = i % 2 === 0 ? '#a8a8a8' : '#4a4a4a'; bCtx.fillRect(-w / 2, -h / 2, w, h); bCtx.restore();
           }
-          ctx.strokeStyle = 'rgba(40, 24, 10, 0.55)'; ctx.lineWidth = 5;
+          ctx.strokeStyle = 'rgba(40, 24, 10, 0.5)'; ctx.lineWidth = 4;
           ctx.strokeRect(2, 2, S - 4, S - 4);
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
-          };
+          return configureTex(new THREE.CanvasTexture(c), 2, 2, true);
         });
       }
 
       function getDrywallPBR() {
         return getCached('drywall', () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
           ctx.fillStyle = '#9db3a2'; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, S, S);
           ctx.fillStyle = 'rgba(232, 232, 226, 0.85)';
-          ctx.fillRect(S / 2 - 36, 0, 72, S);
-          ctx.fillRect(0, S / 2 - 32, S, 64);
-          bCtx.fillStyle = '#a0a0a0';
-          bCtx.fillRect(S / 2 - 36, 0, 72, S);
-          bCtx.fillRect(0, S / 2 - 32, S, 64);
-          [128, 384, 640, 896].forEach((x) => {
-            for (let y = 96; y < S; y += 160) {
-              ctx.fillStyle = 'rgba(228, 228, 222, 0.82)';
-              ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#475569';
-              ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
-            }
-          });
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
-          };
+          ctx.fillRect(S / 2 - 20, 0, 40, S);
+          ctx.fillRect(0, S / 2 - 18, S, 36);
+          return configureTex(new THREE.CanvasTexture(c), 1, 1, true);
         });
       }
 
       function getConcretePBR() {
         return getCached('concrete', () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
           ctx.fillStyle = '#737982'; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, S, S);
-          for (let i = 0; i < 2000; i++) {
-            const x = (i * 193) % S, y = (i * 389) % S, r = 4 + (i % 24);
-            ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(15,23,42,0.045)';
+          for (let i = 0; i < 1200; i++) {
+            const x = (i * 193) % S, y = (i * 389) % S, r = 3 + (i % 16);
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.05)';
             ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-            bCtx.fillStyle = i % 2 === 0 ? '#969696' : '#666666';
-            bCtx.fillRect(x, y, 6, 6);
           }
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
-          };
+          return configureTex(new THREE.CanvasTexture(c), 2, 2, true);
         });
       }
 
-      function getWaterproofPBR(type) {
+      function getWaterproofTex(type) {
         return getCached('wp_' + type, () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
           if (type === 'redgard') {
-            ctx.fillStyle = '#c81e3a'; ctx.fillRect(0, 0, S, S);
-            bCtx.fillStyle = '#7d7d7d'; bCtx.fillRect(0, 0, S, S);
-            for (let i = 0; i < 550; i++) {
-              ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 113, 133, 0.16)' : 'rgba(136, 19, 55, 0.18)';
-              ctx.fillRect((i * 29) % S, 0, 8 + (i % 16), S);
+            ctx.fillStyle = '#d12648'; ctx.fillRect(0, 0, S, S);
+            for (let i = 0; i < 300; i++) {
+              ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 113, 133, 0.18)' : 'rgba(136, 19, 55, 0.18)';
+              ctx.fillRect((i * 17) % S, 0, 6 + (i % 10), S);
             }
-          } else {
-            ctx.fillStyle = '#155e75'; ctx.fillRect(0, 0, S, S);
-            bCtx.fillStyle = '#858585'; bCtx.fillRect(0, 0, S, S);
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(S / 2 - 22, 0, 44, S);
-            ctx.fillRect(0, S / 2 - 22, S, 44);
-            ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 28; ctx.strokeRect(0, 0, S, S);
-            for (let y = 96; y < S; y += 170) {
-              [64, S / 2 - 48, S / 2 + 48, S - 64].forEach((x) => {
-                ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
-                bCtx.fillStyle = '#d4d4d4'; bCtx.beginPath(); bCtx.arc(x, y, 12, 0, Math.PI * 2); bCtx.fill();
+          } else if (type === 'wedi') {
+            // Signature Wedi blue-grey extruded polystyrene foam board with sealant seams & washers
+            ctx.fillStyle = '#3b6ea5'; ctx.fillRect(0, 0, S, S);
+            ctx.fillStyle = '#2b5482';
+            for (let i = 0; i < S; i += 32) {
+              ctx.fillRect(i, 0, 2, S);
+              ctx.fillRect(0, i, S, 2);
+            }
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(S / 2 - 12, 0, 24, S);
+            ctx.fillRect(0, S / 2 - 12, S, 24);
+            for (let y = 64; y < S; y += 110) {
+              [48, S / 2 - 32, S / 2 + 32, S - 48].forEach((x) => {
+                ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
               });
             }
+          } else {
+            // HardieBacker / Cement Board
+            ctx.fillStyle = '#64748b'; ctx.fillRect(0, 0, S, S);
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+            for (let i = 0; i < S; i += 64) {
+              ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
+            }
           }
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
-          };
+          return configureTex(new THREE.CanvasTexture(c), 1, 1, true);
         });
       }
 
-      function getThinsetPBR() {
-        return getCached('thinset', () => {
-          const S = 1024;
-          const c = document.createElement('canvas'); c.width = S; c.height = S;
-          const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
-          ctx.fillStyle = '#8d96a0'; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = '#242424'; bCtx.fillRect(0, 0, S, S);
-          for (let y = 0; y < S; y += 20) {
-            ctx.fillStyle = '#aeb6bf'; ctx.fillRect(0, y, S, 10);
-            ctx.fillStyle = '#68717a'; ctx.fillRect(0, y + 10, S, 10);
-            bCtx.fillStyle = '#eaeaea'; bCtx.fillRect(0, y, S, 10);
-          }
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
-          };
-        });
-      }
-
-      function getDitraPBR(withCable) {
+      function getDitraTex(withCable) {
         return getCached('ditra_' + (withCable ? 'heat' : 'std'), () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
           ctx.fillStyle = '#f97316'; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = '#252525'; bCtx.fillRect(0, 0, S, S);
-          for (let y = 10; y < S; y += 48) {
-            for (let x = 10; x < S; x += 48) {
-              ctx.fillStyle = '#c2410c'; ctx.fillRect(x, y, 28, 28);
-              ctx.fillStyle = '#fb923c'; ctx.fillRect(x + 4, y + 4, 20, 20);
-              bCtx.fillStyle = '#f0f0f0'; bCtx.fillRect(x + 2, y + 2, 24, 24);
+          for (let y = 6; y < S; y += 28) {
+            for (let x = 6; x < S; x += 28) {
+              ctx.fillStyle = '#c2410c'; ctx.fillRect(x, y, 16, 16);
+              ctx.fillStyle = '#fb923c'; ctx.fillRect(x + 2, y + 2, 12, 12);
             }
           }
           if (withCable) {
-            ctx.strokeStyle = '#1d4ed8';
-            ctx.lineWidth = 14;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 7; ctx.lineCap = 'round';
             ctx.beginPath();
-            for (let row = 0; row < 10; row++) {
-              const y = 48 + row * 96;
-              if (row === 0) ctx.moveTo(36, y);
-              else ctx.lineTo(row % 2 === 1 ? S - 36 : 36, y);
-              ctx.lineTo(row % 2 === 0 ? S - 36 : 36, y);
+            for (let row = 0; row < 8; row++) {
+              const y = 32 + row * 60;
+              if (row === 0) ctx.moveTo(20, y);
+              else ctx.lineTo(row % 2 === 1 ? S - 20 : 20, y);
+              ctx.lineTo(row % 2 === 0 ? S - 20 : 20, y);
             }
             ctx.stroke();
           }
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
-          };
+          return configureTex(new THREE.CanvasTexture(c), 1, 1, true);
         });
       }
 
-      function getTilePBR(style, showGrout) {
+      function getTileTex(style, showGrout) {
         return getCached('tile_' + style + '_' + (showGrout ? 'g1' : 'g0'), () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
-          const r = document.createElement('canvas'); r.width = S; r.height = S;
-          const rCtx = r.getContext('2d');
 
-          let cols = 3, rows = 5, gap = showGrout ? 8 : 2;
+          let cols = 3, rows = 6, gap = showGrout ? 5 : 1.5;
           let groutCol = showGrout ? '#94a3b8' : '#1e293b';
-          if (style === 'floor12x24') { cols = 4; rows = 8; gap = showGrout ? 7 : 2; groutCol = showGrout ? '#94a3b8' : '#1e293b'; }
-          if (style === 'floor24x48') { cols = 2; rows = 4; gap = showGrout ? 6 : 2; groutCol = showGrout ? '#64748b' : '#1e293b'; }
-          if (style === 'subway') { cols = 6; rows = 12; gap = showGrout ? 7 : 2; groutCol = showGrout ? '#cbd5e1' : '#334155'; }
-          if (style === 'fireplace') { cols = 2; rows = 3; gap = showGrout ? 5 : 2; groutCol = showGrout ? '#334155' : '#0f172a'; }
+          if (style === 'floor12x24') { cols = 4; rows = 8; gap = showGrout ? 4 : 1.5; }
+          if (style === 'floor24x48') { cols = 2; rows = 4; gap = showGrout ? 3.5 : 1.5; groutCol = showGrout ? '#64748b' : '#1e293b'; }
+          if (style === 'subway') { cols = 6; rows = 12; gap = showGrout ? 4 : 1.5; groutCol = showGrout ? '#cbd5e1' : '#334155'; }
+          if (style === 'fireplace') { cols = 2; rows = 4; gap = showGrout ? 3.5 : 1.5; groutCol = showGrout ? '#334155' : '#0f172a'; }
 
           ctx.fillStyle = groutCol; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = showGrout ? '#181818' : '#101010'; bCtx.fillRect(0, 0, S, S);
-          rCtx.fillStyle = '#e8e8e8'; rCtx.fillRect(0, 0, S, S);
-
           const cw = S / cols, ch = S / rows;
+
           for (let row = 0; row < rows; row++) {
             const offset = (style === 'subway' || style === 'floor12x24') && row % 2 === 1 ? cw / 2 : 0;
             for (let col = -1; col <= cols; col++) {
@@ -618,111 +769,68 @@
               const seed = (row * 13 + col * 29 + 100) % 11;
 
               if (style === 'fireplace') {
-                const v = 34 + seed * 2;
+                const v = 38 + seed * 2;
                 ctx.fillStyle = 'rgb(' + v + ',' + (v + 2) + ',' + (v + 6) + ')';
               } else if (style === 'floor24x48') {
                 const v = 224 + seed;
                 ctx.fillStyle = 'rgb(' + v + ',' + (v - 2) + ',' + (v - 6) + ')';
-              } else if (style === 'subway') {
-                const v = 240 + (seed % 7);
-                ctx.fillStyle = 'rgb(' + v + ',' + (v + 1) + ',' + (v + 2) + ')';
               } else {
-                const v = 242 + (seed % 6);
-                ctx.fillStyle = 'rgb(' + v + ',' + (v - 1) + ',' + (v - 3) + ')';
+                const v = 240 + (seed % 7);
+                ctx.fillStyle = 'rgb(' + v + ',' + (v - 1) + ',' + (v - 2) + ')';
               }
               ctx.fillRect(x, y, w, h);
 
-              if (style === 'calacatta' || style === 'fireplace' || style === 'floor12x24' || style === 'floor24x48') {
+              if (style !== 'subway') {
                 ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-                for (let v = 0; v < 5; v++) {
-                  ctx.strokeStyle = style === 'fireplace'
-                    ? (v % 2 === 0 ? 'rgba(217, 170, 99, 0.24)' : 'rgba(226, 232, 240, 0.14)')
-                    : (v % 2 === 0 ? 'rgba(100, 116, 139, 0.18)' : 'rgba(180, 152, 108, 0.16)');
-                  ctx.lineWidth = 2 + (v % 4);
-                  ctx.beginPath();
-                  const sy = y + ((row * 53 + col * 71 + v * 61 + 400) % Math.max(20, Math.floor(h)));
-                  ctx.moveTo(x - 10, sy);
-                  ctx.bezierCurveTo(x + w * 0.3, sy - 40, x + w * 0.65, sy + 45, x + w + 10, sy - 18);
-                  ctx.stroke();
-                }
+                ctx.strokeStyle = style === 'fireplace' ? 'rgba(217, 170, 99, 0.25)' : 'rgba(100, 116, 139, 0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                const sy = y + ((row * 37 + col * 53 + 200) % Math.max(16, Math.floor(h)));
+                ctx.moveTo(x - 5, sy);
+                ctx.bezierCurveTo(x + w * 0.35, sy - 20, x + w * 0.65, sy + 24, x + w + 5, sy - 10);
+                ctx.stroke();
                 ctx.restore();
               }
-              ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2;
-              ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
-              bCtx.fillStyle = '#ffffff'; bCtx.fillRect(x + 2, y + 2, w - 4, h - 4);
-              rCtx.fillStyle = style === 'floor24x48' ? '#363636' : '#202020'; rCtx.fillRect(x + 2, y + 2, w - 4, h - 4);
             }
           }
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
-            roughnessMap: configureTex(new THREE.CanvasTexture(r), 1, 1, false),
-          };
+          return configureTex(new THREE.CanvasTexture(c), 1, 1, true);
         });
       }
 
-      function getHexMosaicPBR(showGrout) {
+      function getHexMosaicTex(showGrout) {
         return getCached('hex_' + (showGrout ? 'g1' : 'g0'), () => {
-          const S = 1024;
+          const S = 512;
           const c = document.createElement('canvas'); c.width = S; c.height = S;
           const ctx = c.getContext('2d');
-          const b = document.createElement('canvas'); b.width = S; b.height = S;
-          const bCtx = b.getContext('2d');
           ctx.fillStyle = showGrout ? '#64748b' : '#1e293b'; ctx.fillRect(0, 0, S, S);
-          bCtx.fillStyle = '#151515'; bCtx.fillRect(0, 0, S, S);
-          const r = 34, dx = r * 1.75, dy = r * 1.52;
+          const r = 18, dx = r * 1.75, dy = r * 1.52;
           const shades = ['#e2e8f0', '#f1f5f9', '#cbd5e1', '#f8fafc'];
           for (let row = -1; row < S / dy + 2; row++) {
             for (let col = -1; col < S / dx + 2; col++) {
               const cx = col * dx + (row % 2 === 0 ? 0 : dx / 2);
               const cy = row * dy;
-              const drawHex = (context, rad, fill) => {
-                context.beginPath();
-                for (let i = 0; i < 6; i++) {
-                  const a = (Math.PI / 3) * i - Math.PI / 6;
-                  const px = cx + rad * Math.cos(a), py = cy + rad * Math.sin(a);
-                  if (i === 0) context.moveTo(px, py); else context.lineTo(px, py);
-                }
-                context.closePath(); context.fillStyle = fill; context.fill();
-              };
-              drawHex(ctx, r - 3.5, shades[Math.abs(row * 5 + col * 3) % shades.length]);
-              drawHex(bCtx, r - 3.5, '#ffffff');
+              ctx.beginPath();
+              for (let i = 0; i < 6; i++) {
+                const a = (Math.PI / 3) * i - Math.PI / 6;
+                const px = cx + (r - 2) * Math.cos(a), py = cy + (r - 2) * Math.sin(a);
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.fillStyle = shades[Math.abs(row * 5 + col * 3) % shades.length];
+              ctx.fill();
             }
           }
-          return {
-            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
-            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
-          };
+          return configureTex(new THREE.CanvasTexture(c), 2, 2, true);
         });
       }
 
       // ==========================================
-      // 3. ARCHITECTURAL STUDIO 3D ENGINE
+      // 4. 3D STUDIO ENGINE (Three.js r128)
       // ==========================================
       let scene, camera, renderer, controls, rootGroup;
       let explodableLayers = [];
       let fireLight = null;
       const clock = new THREE.Clock();
-
-      function createArchitecturalEnvMap(rendererInstance) {
-        const pmrem = new THREE.PMREMGenerator(rendererInstance);
-        pmrem.compileEquirectangularShader();
-        const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x111827);
-
-        const win = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), new THREE.MeshBasicMaterial({ color: 0xfff3dc }));
-        win.position.set(12, 6, 4); win.lookAt(0, 2, 0); envScene.add(win);
-
-        const sky = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshBasicMaterial({ color: 0xdbeafe }));
-        sky.position.set(0, 14, 0); sky.rotation.x = Math.PI / 2; envScene.add(sky);
-
-        const fill = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
-        fill.position.set(-12, 5, 6); fill.lookAt(0, 2, 0); envScene.add(fill);
-
-        const rt = pmrem.fromScene(envScene, 0.04);
-        pmrem.dispose();
-        return rt.texture;
-      }
 
       function init3D() {
         const container = document.getElementById('viewportContainer');
@@ -745,8 +853,6 @@
         renderer.outputEncoding = THREE.sRGBEncoding;
         container.appendChild(renderer.domElement);
 
-        try { scene.environment = createArchitecturalEnvMap(renderer); } catch (e) {}
-
         if (typeof THREE.OrbitControls === 'function') {
           controls = new THREE.OrbitControls(camera, renderer.domElement);
           controls.enableDamping = true;
@@ -756,15 +862,11 @@
           controls.maxDistance = 28;
         }
 
-        scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.55));
+        scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.65));
         const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.25);
         keyLight.position.set(11, 17, 13);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(2048, 2048);
-        keyLight.shadow.camera.near = 2; keyLight.shadow.camera.far = 45;
-        keyLight.shadow.camera.left = -12; keyLight.shadow.camera.right = 12;
-        keyLight.shadow.camera.top = 12; keyLight.shadow.camera.bottom = -12;
-        keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.02;
+        keyLight.shadow.mapSize.set(1024, 1024);
         scene.add(keyLight);
 
         const rimLight = new THREE.DirectionalLight(0xbae6fd, 0.45);
@@ -824,7 +926,7 @@
         mesh.receiveShadow = true;
         rootGroup.add(mesh);
         if (ox || oy || oz) {
-          explodableLayers.push({ mesh: mesh, basePos: { x, y, z }, offset: { x: ox || 0, y: oy || 0, z: oz || 0 } });
+          explodableLayers.push({ mesh, basePos: { x, y, z }, offset: { x: ox || 0, y: oy || 0, z: oz || 0 } });
         }
         return mesh;
       }
@@ -850,43 +952,31 @@
         explodableLayers = [];
         fireLight = null;
 
-        const showGrout = isOn('grout');
-        const osbPBR = getOSBPBR();
-        const osbMat = new THREE.MeshStandardMaterial({ map: osbPBR.map, bumpMap: osbPBR.bumpMap, bumpScale: 0.03, roughness: 0.92 });
-        const drywallPBR = getDrywallPBR();
-        const drywallMat = new THREE.MeshStandardMaterial({ map: drywallPBR.map, bumpMap: drywallPBR.bumpMap, bumpScale: 0.02, roughness: 0.9 });
-        const concretePBR = getConcretePBR();
-        const concreteMat = new THREE.MeshStandardMaterial({ map: concretePBR.map, bumpMap: concretePBR.bumpMap, bumpScale: 0.03, roughness: 0.88 });
-        const thinsetPBR = getThinsetPBR();
-        const thinsetMat = new THREE.MeshStandardMaterial({ map: thinsetPBR.map, bumpMap: thinsetPBR.bumpMap, bumpScale: 0.04, roughness: 0.9 });
-        const goBoardPBR = getWaterproofPBR('goboard');
-        const goBoardMat = new THREE.MeshStandardMaterial({ map: goBoardPBR.map, bumpMap: goBoardPBR.bumpMap, bumpScale: 0.025, roughness: 0.78 });
-        const redGardPBR = getWaterproofPBR('redgard');
-        const redGardMat = new THREE.MeshStandardMaterial({ map: redGardPBR.map, bumpMap: redGardPBR.bumpMap, bumpScale: 0.025, roughness: 0.32 });
-        const ditraHeatPBR = getDitraPBR(true);
-        const ditraHeatMat = new THREE.MeshStandardMaterial({ map: ditraHeatPBR.map, bumpMap: ditraHeatPBR.bumpMap, bumpScale: 0.04, roughness: 0.58 });
-        const ditraStdPBR = getDitraPBR(false);
-        const ditraStdMat = new THREE.MeshStandardMaterial({ map: ditraStdPBR.map, bumpMap: ditraStdPBR.bumpMap, bumpScale: 0.04, roughness: 0.58 });
+        const prem = isPremActive();
+        const showGrout = isOn('grout') || isOn('wediPkg') || (state.preset === 'bathroom' && isOn('tile')) || (state.preset === 'fireplace' && isOn('tile'));
 
-        const calacattaPBR = getTilePBR('calacatta', showGrout);
-        const calacattaMat = new THREE.MeshPhysicalMaterial({ map: calacattaPBR.map, bumpMap: calacattaPBR.bumpMap, roughnessMap: calacattaPBR.roughnessMap, bumpScale: 0.03, roughness: 0.16, clearcoat: 0.85, clearcoatRoughness: 0.12 });
-        const subwayPBR = getTilePBR('subway', showGrout);
-        const subwayMat = new THREE.MeshPhysicalMaterial({ map: subwayPBR.map, bumpMap: subwayPBR.bumpMap, roughnessMap: subwayPBR.roughnessMap, bumpScale: 0.035, roughness: 0.12, clearcoat: 0.95, clearcoatRoughness: 0.08 });
-        const isLft24x48 = state.preset === 'lft' && state.floorFormat === '24x48';
-        const floorStyle = isLft24x48 ? 'floor24x48' : 'floor12x24';
-        const floorTilePBR = getTilePBR(floorStyle, showGrout);
-        const floorTileMat = new THREE.MeshPhysicalMaterial({ map: floorTilePBR.map, bumpMap: floorTilePBR.bumpMap, roughnessMap: floorTilePBR.roughnessMap, bumpScale: 0.028, roughness: isLft24x48 ? 0.22 : 0.18, clearcoat: 0.65, clearcoatRoughness: 0.18 });
-        const fpStonePBR = getTilePBR('fireplace', showGrout);
-        const fpStoneMat = new THREE.MeshPhysicalMaterial({ map: fpStonePBR.map, bumpMap: fpStonePBR.bumpMap, roughnessMap: fpStonePBR.roughnessMap, bumpScale: 0.03, roughness: 0.22, clearcoat: 0.65, clearcoatRoughness: 0.16 });
-        const hexPBR = getHexMosaicPBR(showGrout);
-        const hexMat = new THREE.MeshPhysicalMaterial({ map: hexPBR.map, bumpMap: hexPBR.bumpMap, bumpScale: 0.04, roughness: 0.22, clearcoat: 0.55 });
+        const osbMat = new THREE.MeshStandardMaterial({ map: getOSBPBR(), roughness: 0.92 });
+        const drywallMat = new THREE.MeshStandardMaterial({ map: getDrywallPBR(), roughness: 0.9 });
+        const concreteMat = new THREE.MeshStandardMaterial({ map: getConcretePBR(), roughness: 0.88 });
+        const redGardMat = new THREE.MeshStandardMaterial({ map: getWaterproofTex('redgard'), roughness: 0.35 });
+        const wediMat = new THREE.MeshStandardMaterial({ map: getWaterproofTex('wedi'), roughness: 0.65 });
+        const hardieMat = new THREE.MeshStandardMaterial({ map: getWaterproofTex('hardie'), roughness: 0.85 });
+        const ditraHeatMat = new THREE.MeshStandardMaterial({ map: getDitraTex(true), roughness: 0.58 });
+        const ditraStdMat = new THREE.MeshStandardMaterial({ map: getDitraTex(false), roughness: 0.58 });
+
+        const calacattaMat = new THREE.MeshPhysicalMaterial({ map: getTileTex('calacatta', showGrout), roughness: 0.16, clearcoat: 0.85 });
+        const subwayMat = new THREE.MeshPhysicalMaterial({ map: getTileTex('subway', showGrout), roughness: 0.12, clearcoat: 0.92 });
+        const floorStyle = (state.preset === 'lft' && state.lftSize === '24x48') ? 'floor24x48' : 'floor12x24';
+        const floorTileMat = new THREE.MeshPhysicalMaterial({ map: getTileTex(floorStyle, showGrout), roughness: 0.2, clearcoat: 0.65 });
+        const fpStoneMat = new THREE.MeshPhysicalMaterial({ map: getTileTex('fireplace', showGrout), roughness: 0.22, clearcoat: 0.65 });
+        const hexMat = new THREE.MeshPhysicalMaterial({ map: getHexMosaicTex(showGrout), roughness: 0.22, clearcoat: 0.55 });
 
         const matteBlack = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.32, metalness: 0.85 });
         const brushedBrass = new THREE.MeshStandardMaterial({ color: 0xd4a853, roughness: 0.28, metalness: 0.92 });
         const stainless = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.95 });
-        const whiteOak = new THREE.MeshStandardMaterial({ color: 0xb6895b, roughness: 0.68, metalness: 0.02 });
-        const porcelainWhite = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.1, clearcoat: 0.9, clearcoatRoughness: 0.08 });
-        const framelessGlass = new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.24, roughness: 0.04, metalness: 0.05, clearcoat: 1.0 });
+        const whiteOak = new THREE.MeshStandardMaterial({ color: 0xb6895b, roughness: 0.68 });
+        const porcelainWhite = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.1, clearcoat: 0.9 });
+        const framelessGlass = new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.24, roughness: 0.04, clearcoat: 1.0 });
 
         // 1. WALK-IN SHOWER
         if (state.preset === 'shower') {
@@ -894,39 +984,44 @@
           addBox(L + 0.36, 0.22, W + 0.36, 0, -0.11, 0, osbMat);
           addBox(L + 0.36, H, 0.18, 0, H / 2, -W / 2 - 0.09, drywallMat);
           addBox(0.18, H, W + 0.18, -L / 2 - 0.09, H / 2, 0, drywallMat);
-          // Bare plumbing stub-outs
           addCyl(0.05, 0.05, 0.35, -L / 2 + 0.12, 6.4, 0, brushedBrass, 0, Math.PI / 2);
           addCyl(0.07, 0.07, 0.25, -L / 2 + 0.1, 3.8, 0, brushedBrass, 0, Math.PI / 2);
 
-          if (isOn('wp')) {
-            addBox(L, H, 0.04, 0, H / 2, -W / 2 + 0.02, goBoardMat, 0, 0, 0.55);
-            addBox(0.04, H, W, -L / 2 + 0.02, H / 2, 0, goBoardMat, 0.55, 0, 0);
-            addBox(L, H, 0.03, 0, H / 2, -W / 2 + 0.065, redGardMat, 0, 0, 1.15);
-            addBox(0.03, H, W, -L / 2 + 0.065, H / 2, 0, redGardMat, 1.15, 0, 0);
+          const hasWP = isOn('wp') || isOn('wediPkg');
+          const hasPan = isOn('pan') || isOn('wediPkg');
+          const hasTile = isOn('tile') || isOn('wediPkg');
+          const hasNiche = isOn('niche') || isOn('wediPkg');
+
+          if (hasWP) {
+            if (prem) {
+              addBox(L, H, 0.05, 0, H / 2, -W / 2 + 0.03, wediMat, 0, 0, 0.85);
+              addBox(0.05, H, W, -L / 2 + 0.03, H / 2, 0, wediMat, 0.85, 0, 0);
+            } else {
+              // Backer board (Durock 1/2" or GoBoard/DensShield) + RedGard (2 coats)
+              const boardMat = state.wallSub === 'durock' ? hardieMat : drywallMat;
+              addBox(L, H, 0.04, 0, H / 2, -W / 2 + 0.02, boardMat, 0, 0, 0.55);
+              addBox(0.04, H, W, -L / 2 + 0.02, H / 2, 0, boardMat, 0.55, 0, 0);
+              addBox(L, H, 0.03, 0, H / 2, -W / 2 + 0.06, redGardMat, 0, 0, 1.05);
+              addBox(0.03, H, W, -L / 2 + 0.06, H / 2, 0, redGardMat, 1.05, 0, 0);
+            }
           }
-          if (isOn('pan')) {
-            addBox(L, 0.14, W, 0, 0.07, 0, concreteMat, 0, 0.45, 0);
-            addBox(L, 0.44, 0.28, 0, 0.22, W / 2 - 0.14, isOn('wallTile') ? calacattaMat : drywallMat, 0, 0.9, 0.35);
+          if (hasPan) {
+            addBox(L, 0.14, W, 0, 0.07, 0, prem ? wediMat : concreteMat, 0, 0.45, 0);
+            addBox(L, 0.44, 0.28, 0, 0.22, W / 2 - 0.14, hasTile ? calacattaMat : (prem ? wediMat : drywallMat), 0, 0.9, 0.35);
             addBox(L * 0.62, 0.03, 0.24, 0, 0.21, -W / 2 + 0.42, stainless, 0, 1.45, 0);
           }
-          if (isOn('mosaic')) {
-            addBox(L, 0.06, W, 0, isOn('pan') ? 0.17 : 0.05, 0, hexMat, 0, 1.35, 0);
-          }
-          if (isOn('wallTile')) {
-            const z = isOn('wp') ? 0.11 : 0.03;
+          if (hasTile) {
+            addBox(L, 0.06, W, 0, hasPan ? 0.17 : 0.05, 0, hexMat, 0, 1.35, 0);
+            const z = hasWP ? 0.1 : 0.03;
             addBox(L, H, 0.06, 0, H / 2, -W / 2 + z, calacattaMat, 0, 0, 1.85);
             addBox(0.06, H, W, -L / 2 + z, H / 2, 0, calacattaMat, 1.85, 0, 0);
-            // Architectural glass & matte-black fixtures appear with finished shower tile
             addBox(0.08, 0.08, 1.2, -L / 2 + 0.65, 6.75, 0, matteBlack);
             addCyl(0.45, 0.45, 0.06, -L / 2 + 1.15, 6.68, 0, matteBlack);
             addBox(0.32, 0.32, 0.1, -L / 2 + 0.15, 3.8, 0, matteBlack);
             addBox(L * 0.56, H - 0.5, 0.06, -L / 2 + L * 0.28, (H - 0.5) / 2 + 0.35, W / 2 - 0.14, framelessGlass, 0, 0, 1.2);
-            addBox(0.14, 0.18, 0.12, -L / 2 + 0.12, 1.8, W / 2 - 0.14, matteBlack, 0, 0, 1.2);
-            addBox(0.14, 0.18, 0.12, -L / 2 + 0.12, 5.8, W / 2 - 0.14, matteBlack, 0, 0, 1.2);
-            addCyl(0.035, 0.035, 1.2, -L / 2 + L * 0.52, 3.6, W / 2 - 0.14, brushedBrass);
           }
-          if (isOn('niche')) {
-            const nZ = -W / 2 + (isOn('wallTile') ? 0.14 : 0.05);
+          if (hasNiche) {
+            const nZ = -W / 2 + (hasTile ? 0.14 : 0.06);
             addBox(1.85, 1.15, 0.2, 0, 4.35, nZ, matteBlack, 0, 0, 2.25);
             addBox(1.7, 1.0, 0.16, 0, 4.35, nZ + 0.03, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.45 }), 0, 0, 2.3);
           }
@@ -943,113 +1038,115 @@
           addBox(L - 0.48, 0.95, W - 0.48, 0, 1.02, 0, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.15 }));
           addCyl(0.05, 0.05, 0.55, -L / 2 + 0.32, 1.85, 0, brushedBrass, 0, Math.PI / 2);
 
-          if (isOn('wp')) {
-            addBox(L, H - 1.4, 0.04, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.02, goBoardMat, 0, 0, 0.55);
-            addBox(0.04, H - 1.4, W, -L / 2 + 0.02, 1.4 + (H - 1.4) / 2, 0, goBoardMat, 0.55, 0, 0);
-            addBox(0.04, H - 1.4, W, L / 2 - 0.02, 1.4 + (H - 1.4) / 2, 0, goBoardMat, -0.55, 0, 0);
-            addBox(L, H - 1.4, 0.03, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.065, redGardMat, 0, 0, 1.1);
-            addBox(0.03, H - 1.4, W, -L / 2 + 0.065, 1.4 + (H - 1.4) / 2, 0, redGardMat, 1.1, 0, 0);
-            addBox(0.03, H - 1.4, W, L / 2 - 0.065, 1.4 + (H - 1.4) / 2, 0, redGardMat, -1.1, 0, 0);
+          const hasWP = isOn('wp') || isOn('wediPkg');
+          const hasTile = isOn('tile') || isOn('wediPkg');
+          const hasNiche = isOn('niche') || isOn('wediPkg');
+
+          if (hasWP) {
+            if (prem) {
+              addBox(L, H - 1.4, 0.05, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.03, wediMat, 0, 0, 0.85);
+              addBox(0.05, H - 1.4, W, -L / 2 + 0.03, 1.4 + (H - 1.4) / 2, 0, wediMat, 0.85, 0, 0);
+              addBox(0.05, H - 1.4, W, L / 2 - 0.03, 1.4 + (H - 1.4) / 2, 0, wediMat, -0.85, 0, 0);
+            } else {
+              const boardMat = state.wallSub === 'durock' ? hardieMat : drywallMat;
+              addBox(L, H - 1.4, 0.04, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.02, boardMat, 0, 0, 0.55);
+              addBox(0.04, H - 1.4, W, -L / 2 + 0.02, 1.4 + (H - 1.4) / 2, 0, boardMat, 0.55, 0, 0);
+              addBox(0.04, H - 1.4, W, L / 2 - 0.02, 1.4 + (H - 1.4) / 2, 0, boardMat, -0.55, 0, 0);
+              addBox(L, H - 1.4, 0.03, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.06, redGardMat, 0, 0, 1.05);
+              addBox(0.03, H - 1.4, W, -L / 2 + 0.06, 1.4 + (H - 1.4) / 2, 0, redGardMat, 1.05, 0, 0);
+              addBox(0.03, H - 1.4, W, L / 2 - 0.06, 1.4 + (H - 1.4) / 2, 0, redGardMat, -1.05, 0, 0);
+            }
           }
-          if (isOn('wallTile')) {
-            const z = isOn('wp') ? 0.11 : 0.03;
+          if (hasTile) {
+            const z = hasWP ? 0.1 : 0.03;
             addBox(L, H - 1.4, 0.06, 0, 1.4 + (H - 1.4) / 2, -W / 2 + z, calacattaMat, 0, 0, 1.75);
             addBox(0.06, H - 1.4, W, -L / 2 + z, 1.4 + (H - 1.4) / 2, 0, calacattaMat, 1.75, 0, 0);
             addBox(0.06, H - 1.4, W, L / 2 - z, 1.4 + (H - 1.4) / 2, 0, calacattaMat, -1.75, 0, 0);
           }
-          if (isOn('niche')) {
-            addBox(1.65, 1.05, 0.2, 0, 4.1, -W / 2 + (isOn('wallTile') ? 0.14 : 0.05), matteBlack, 0, 0, 2.05);
-            addBox(1.5, 0.9, 0.16, 0, 4.1, -W / 2 + (isOn('wallTile') ? 0.17 : 0.08), new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.4 }), 0, 0, 2.1);
+          if (hasNiche) {
+            addBox(1.65, 1.05, 0.2, 0, 4.1, -W / 2 + (hasTile ? 0.14 : 0.06), matteBlack, 0, 0, 2.05);
+            addBox(1.5, 0.9, 0.16, 0, 4.1, -W / 2 + (hasTile ? 0.17 : 0.09), new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.4 }), 0, 0, 2.1);
           }
         }
 
-        // 3. KITCHEN BACKSPLASH
+        // 3. LFT FLOOR
+        else if (state.preset === 'lft') {
+          const L = 10.6, W = 8.4;
+          const isWoodSub = getCamp() === 2 && state.lftSubfloor === 'wood';
+          addBox(L, 0.24, W, 0, -0.12, 0, isWoodSub ? osbMat : concreteMat);
+          addBox(L, 5.5, 0.2, 0, 2.75, -W / 2 - 0.1, drywallMat);
+          addBox(L, 0.38, 0.08, 0, 0.35, -W / 2 + 0.04, porcelainWhite);
+
+          let y = 0.02;
+          if (isOn('level')) {
+            addBox(L - 0.02, 0.05, W - 0.02, 0, y + 0.025, 0, hardieMat, 0, 0.45, 0);
+            y += 0.06;
+          }
+          if (isWoodSub && isOn('tile')) {
+            addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, ditraStdMat, 0, 0.9, 0);
+            y += 0.06;
+          } else if (!isWoodSub && isOn('tile')) {
+            addBox(L - 0.04, 0.03, W - 0.04, 0, y + 0.015, 0, redGardMat, 0, 0.9, 0);
+            y += 0.04;
+          }
+          if (isOn('heat')) {
+            addBox(L * 0.84, 0.05, W * 0.84, 0, y + 0.025, 0.2, ditraHeatMat, 0, 1.35, 0);
+            y += 0.06;
+          }
+          if (isOn('tile')) {
+            addBox(L, 0.08, W, 0, y + 0.04, 0, floorTileMat, 0, 2.1, 0);
+          }
+        }
+
+        // 4. BATHROOM FLOOR (3 Substrates: Concrete Slab, Wood+Durock+RedGard, Wood+DITRA)
+        else if (state.preset === 'bathroom') {
+          const L = 7.4, W = 6.2;
+          const isConcrete = state.bathSub === 'concrete';
+          addBox(L, 0.24, W, 0, -0.12, 0, isConcrete ? concreteMat : osbMat);
+          addBox(L, 7.2, 0.2, 0, 3.6, -W / 2 - 0.1, drywallMat);
+          addBox(3.4, 1.7, 1.75, -L / 2 + 1.9, 1.8, -W / 2 + 0.9, whiteOak);
+          addBox(3.5, 0.14, 1.85, -L / 2 + 1.9, 2.72, -W / 2 + 0.9, porcelainWhite);
+          addCyl(0.58, 0.46, 0.36, -L / 2 + 1.9, 2.96, -W / 2 + 0.95, porcelainWhite);
+          addBox(2.75, 2.45, 0.06, -L / 2 + 1.9, 5.0, -W / 2 + 0.1, new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.04 }));
+
+          let y = 0.02;
+          if (isOn('prep')) {
+            if (state.bathSub === 'concrete') {
+              addBox(L - 0.04, 0.03, W - 0.04, 0, y + 0.015, 0, redGardMat, 0, 0.85, 0);
+              y += 0.04;
+            } else if (state.bathSub === 'wood_durock') {
+              addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, hardieMat, 0, 0.65, 0);
+              y += 0.05;
+              addBox(L - 0.04, 0.03, W - 0.04, 0, y + 0.015, 0, redGardMat, 0, 1.15, 0);
+              y += 0.04;
+            } else {
+              addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, ditraStdMat, 0, 0.9, 0);
+              y += 0.06;
+            }
+          }
+          if (isOn('tile')) {
+            addBox(L, 0.08, W, 0, y + 0.04, 0, floorTileMat, 0, 1.9, 0);
+            y += 0.08;
+          }
+          if (isOn('toilet')) {
+            addBox(1.15, 1.25, 1.55, L / 2 - 1.35, y + 0.62, -W / 2 + 1.15, porcelainWhite, 0, 0.35, 0);
+            addBox(1.2, 1.35, 0.58, L / 2 - 1.35, y + 1.85, -W / 2 + 0.52, porcelainWhite, 0, 0.35, 0);
+          }
+        }
+
+        // 5. KITCHEN BACKSPLASH
         else if (state.preset === 'backsplash') {
           const L = 10.4, H = 2.2;
           const shakerNavy = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
           addBox(L, 2.8, 2.2, 0, 1.4, 0.9, shakerNavy);
-          [-3.8, -1.3, 1.3, 3.8].forEach((x) => {
-            addBox(2.2, 2.2, 0.08, x, 1.4, 2.02, shakerNavy);
-            addBox(0.06, 0.65, 0.08, x + 0.8, 1.9, 2.09, brushedBrass);
-          });
           addBox(L + 0.25, 0.16, 2.45, 0, 2.88, 0.95, porcelainWhite);
           addBox(2.2, 0.05, 1.4, 0, 2.97, 0.95, stainless);
           addCyl(0.05, 0.05, 1.2, 0, 3.55, 0.3, stainless);
           addBox(L, H + 0.4, 0.2, 0, 3.0 + H / 2, -0.1, drywallMat);
           addBox(L, 2.4, 1.25, 0, 6.3, 0.42, shakerNavy);
-          addBox(L - 0.4, 0.04, 0.08, 0, 5.12, 0.22, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.9 }));
 
-          if (isOn('thinset')) {
-            addBox(L, H, 0.04, 0, 2.96 + H / 2, 0.02, thinsetMat, 0, 0, 0.6);
-          }
-          if (isOn('backsplashTile')) {
-            addBox(L, H, 0.06, 0, 2.96 + H / 2, isOn('thinset') ? 0.07 : 0.03, subwayMat, 0, 0, 1.5);
-          }
-          if (isOn('outlets') || isOn('backsplashTile')) {
-            [-3.4, 0, 3.4].forEach((x) => {
-              addBox(0.32, 0.48, 0.08, x, 3.68, isOn('backsplashTile') ? 0.12 : 0.04, porcelainWhite, 0, 0, 1.75);
-            });
-          }
-        }
-
-        // 4. BATHROOM FLOOR
-        else if (state.preset === 'bathroom') {
-          const L = 7.4, W = 6.2;
-          addBox(L, 0.24, W, 0, -0.12, 0, osbMat);
-          addBox(L, 7.2, 0.2, 0, 3.6, -W / 2 - 0.1, drywallMat);
-          if (isOn('vanity') || isOn('floorTile')) {
-            addBox(3.4, 1.7, 1.75, -L / 2 + 1.9, 1.8, -W / 2 + 0.9, whiteOak);
-            addBox(3.5, 0.14, 1.85, -L / 2 + 1.9, 2.72, -W / 2 + 0.9, porcelainWhite);
-            addCyl(0.58, 0.46, 0.36, -L / 2 + 1.9, 2.96, -W / 2 + 0.95, porcelainWhite);
-            addCyl(0.04, 0.04, 0.45, -L / 2 + 1.9, 3.0, -W / 2 + 0.35, brushedBrass);
-            addBox(2.9, 2.6, 0.08, -L / 2 + 1.9, 5.0, -W / 2 + 0.06, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfde68a, emissiveIntensity: 0.6 }));
-            addBox(2.75, 2.45, 0.06, -L / 2 + 1.9, 5.0, -W / 2 + 0.11, new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.04 }));
-          }
-
-          let y = 0.02;
-          if (isOn('thinset')) {
-            addBox(L - 0.02, 0.06, W - 0.02, 0, y + 0.03, 0, thinsetMat, 0, 0.5, 0);
-            y += 0.07;
-          }
-          if (isOn('ditra')) {
-            addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, ditraStdMat, 0, 0.95, 0);
-            y += 0.06;
-          }
-          if (isOn('heat')) {
-            addBox(L * 0.78, 0.05, W * 0.78, 0, y + 0.025, 0.25, ditraHeatMat, 0, 1.4, 0);
-            y += 0.06;
-          }
-          if (isOn('floorTile')) {
-            addBox(L, 0.08, W, 0, y + 0.04, 0, floorTileMat, 0, 2.15, 0);
-          }
-          if (isOn('toilet')) {
-            addBox(1.15, 1.25, 1.55, L / 2 - 1.35, y + 0.68, -W / 2 + 1.15, porcelainWhite, 0, 0.4, 0);
-            addBox(1.2, 1.35, 0.58, L / 2 - 1.35, y + 1.9, -W / 2 + 0.52, porcelainWhite, 0, 0.4, 0);
-          }
-        }
-
-        // 5. LFT FLOOR
-        else if (state.preset === 'lft') {
-          const L = 10.6, W = 8.4;
-          addBox(L, 0.24, W, 0, -0.12, 0, concreteMat);
-          addBox(L, 5.5, 0.2, 0, 2.75, -W / 2 - 0.1, drywallMat);
-          addBox(L, 0.38, 0.08, 0, 0.35, -W / 2 + 0.04, porcelainWhite);
-
-          let y = 0.02;
-          if (isOn('thinset')) {
-            addBox(L - 0.02, 0.06, W - 0.02, 0, y + 0.03, 0, thinsetMat, 0, 0.5, 0);
-            y += 0.07;
-          }
-          if (isOn('ditra')) {
-            addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, ditraStdMat, 0, 0.95, 0);
-            y += 0.06;
-          }
-          if (isOn('heat')) {
-            addBox(L * 0.82, 0.05, W * 0.82, 0, y + 0.025, 0.2, ditraHeatMat, 0, 1.4, 0);
-            y += 0.06;
-          }
-          if (isOn('floorTile')) {
-            addBox(L, 0.08, W, 0, y + 0.04, 0, floorTileMat, 0, 2.15, 0);
+          if (isOn('tile')) {
+            addBox(L, H, 0.06, 0, 2.96 + H / 2, 0.04, subwayMat, 0, 0, 1.4);
           }
         }
 
@@ -1059,15 +1156,13 @@
           addBox(L, H, 1.45, 0, H / 2, -0.72, drywallMat);
           addBox(L + 1.8, 0.2, 2.6, 0, -0.1, 0.2, osbMat);
 
-          if (isOn('thinset')) {
-            addBox(L, H, 0.05, 0, H / 2, 0.03, goBoardMat, 0, 0, 0.55);
+          if (isOn('prep')) {
+            addBox(L, H, 0.05, 0, H / 2, 0.03, hardieMat, 0, 0, 0.65);
           }
-          if (isOn('fireplaceTile')) {
-            addBox(L, H, 0.09, 0, H / 2, isOn('thinset') ? 0.09 : 0.045, fpStoneMat, 0, 0, 1.65);
+          if (isOn('tile')) {
+            addBox(L, H, 0.09, 0, H / 2, isOn('prep') ? 0.09 : 0.045, fpStoneMat, 0, 0, 1.65);
             addBox(L + 0.9, 0.52, 0.82, 0, 3.95, 0.45, whiteOak, 0, 0, 2.1);
           }
-
-          // Firebox opening (always visible as rough-in, dressed with trim when tiled)
           addBox(3.9, 1.75, 0.32, 0, 1.85, 0.15, matteBlack, 0, 0, 1.85);
           addBox(3.5, 1.3, 0.2, 0, 1.85, 0.23, new THREE.MeshStandardMaterial({ color: 0x1c1917, emissive: 0xea580c, emissiveIntensity: 0.85 }), 0, 0, 1.9);
           addBox(3.55, 1.35, 0.04, 0, 1.85, 0.34, framelessGlass, 0, 0, 1.94);
@@ -1095,209 +1190,295 @@
       }
 
       // ==========================================
-      // 4. DYNAMIC WORK LIST RENDER & PRICING
+      // 5. UI RENDERING, PRICING & QUOTE GENERATOR
       // ==========================================
       function renderWorkList() {
-        const presetInfo = PRESETS[state.preset];
-        document.getElementById('workListHeading').textContent = 'Роботи: ' + presetInfo.name;
-        document.getElementById('floorFormatBox').classList.toggle('hidden', !presetInfo.hasFormatToggle);
+        const meta = PROJECT_META[state.preset];
+        const camp = getCamp();
+        const tasks = getTasksForCurrentState();
 
+        document.getElementById('workListHeading').textContent = meta.name + ' (' + meta.ukName + ')';
+
+        // Tier Toggle Visibility (Shower, Tub, Fireplace when Camp 2)
+        const tierBox = document.getElementById('tierToggleBox');
+        const showTier = meta.hasTier && camp === 2;
+        tierBox.classList.toggle('hidden', !showTier);
+        if (showTier) {
+          const isWedi = meta.tierType === 'wedi';
+          document.getElementById('tierToggleTitle').textContent = isWedi ? 'Тариф душової / ванни (Camp 2)' : 'Тариф каміна (Camp 2)';
+          document.getElementById('tierStdTitle').textContent = 'Стандарт';
+          document.getElementById('tierStdSub').textContent = isWedi ? 'DensShield + RedGard' : 'Camp 2 x1.35';
+          document.getElementById('tierPremTitle').textContent = isWedi ? 'Преміум (Wedi)' : 'Преміум (ЛА)';
+          document.getElementById('tierPremSub').textContent = isWedi ? 'Wedi + Shimming Studs' : 'LA Premium + Hardie';
+
+          const isPrem = state.tier === 'premium';
+          document.getElementById('tierBtnStd').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (!isPrem
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          document.getElementById('tierBtnPrem').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (isPrem
+            ? 'bg-blue-500/20 border-blue-400 text-blue-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+        }
+
+        // Wall Substrate Toggle (Shower & Tub in Standard Mode)
+        const wallSubBox = document.getElementById('wallSubBox');
+        const showWallSub = (state.preset === 'shower' || state.preset === 'tub') && !isPremActive();
+        wallSubBox.classList.toggle('hidden', !showWallSub);
+        if (showWallSub) {
+          const isDurock = state.wallSub === 'durock';
+          document.getElementById('wallBtnGoBoard').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (!isDurock
+            ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          document.getElementById('wallBtnDurock').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (isDurock
+            ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+        }
+
+        // Bathroom Floor Substrate Toggle (3 Options)
+        const bathSubBox = document.getElementById('bathSubBox');
+        bathSubBox.classList.toggle('hidden', state.preset !== 'bathroom');
+        if (state.preset === 'bathroom') {
+          document.getElementById('bathPriceConcrete').textContent = camp === 2 ? '$1,750' : '$1,400';
+          document.getElementById('bathPriceWoodDurock').textContent = camp === 2 ? '$1,900' : '$1,500';
+          document.getElementById('bathPriceWoodDitra').textContent = camp === 2 ? '$1,900' : '$1,500';
+
+          const setBathCls = (id, active) => {
+            document.getElementById(id).className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer flex items-center justify-between ' + (active
+              ? 'bg-cyan-500/20 border-cyan-400 text-cyan-100'
+              : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          };
+          setBathCls('bathBtnConcrete', state.bathSub === 'concrete');
+          setBathCls('bathBtnWoodDurock', state.bathSub === 'wood_durock');
+          setBathCls('bathBtnWoodDitra', state.bathSub === 'wood_ditra');
+        }
+
+        // LFT Floor Controls
+        const lftBox = document.getElementById('lftControlsBox');
+        lftBox.classList.toggle('hidden', state.preset !== 'lft');
+        if (state.preset === 'lft') {
+          document.getElementById('lftSubfloorBox').classList.toggle('hidden', camp !== 2);
+          document.getElementById('lftSizeHint').textContent = camp === 2 ? 'Візуальна 3D-сітка' : 'Тариф Camp 1';
+          document.getElementById('fmtRate12x24').textContent = camp === 2 ? '3D-сітка 12×24' : '$13.50 / sq.ft';
+          document.getElementById('fmtRate24x48').textContent = camp === 2 ? '3D-сітка 24×48' : '$15.00 / sq.ft';
+
+          const is24 = state.lftSize === '24x48';
+          document.getElementById('fmtBtn12x24').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (!is24
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          document.getElementById('fmtBtn24x48').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (is24
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+
+          const isWood = state.lftSubfloor === 'wood';
+          document.getElementById('subBtnConcrete').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (!isWood
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          document.getElementById('subBtnWood').className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (isWood
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+        }
+
+        // Render Checkboxes
         const container = document.getElementById('workList');
         container.innerHTML = '';
 
-        presetInfo.items.forEach((it) => {
+        tasks.forEach((t) => {
+          const checked = isOn(t.id);
           const row = document.createElement('div');
-          row.className = 'work-row rounded-xl bg-slate-950/70 border border-slate-800 p-2.5';
-          row.id = 'row_' + it.id;
+          row.className = 'work-row rounded-xl bg-slate-950/70 border border-slate-800 p-2.5' + (checked ? ' checked-' + (t.accent || 'amber') : '');
 
-          const baseRate = getItemBaseRate(it);
-          const rateText = it.unit === 'flat'
-            ? fmt(baseRate) + ' flat'
-            : '$' + baseRate.toFixed(2) + ' / ' + it.unit;
-
-          const accentClass = it.accent === 'rose' ? 'accent-rose-500'
-            : it.accent === 'cyan' ? 'accent-cyan-500'
-            : it.accent === 'orange' ? 'accent-orange-500'
-            : it.accent === 'emerald' ? 'accent-emerald-400'
+          const accentClass = t.accent === 'rose' ? 'accent-rose-500'
+            : t.accent === 'cyan' ? 'accent-cyan-500'
+            : t.accent === 'blue' ? 'accent-blue-500'
+            : t.accent === 'orange' ? 'accent-orange-500'
+            : t.accent === 'emerald' ? 'accent-emerald-400'
             : 'accent-amber-500';
 
-          const costColor = it.accent === 'rose' ? 'text-rose-400'
-            : it.accent === 'cyan' ? 'text-cyan-400'
-            : it.accent === 'orange' ? 'text-orange-400'
-            : it.accent === 'emerald' ? 'text-emerald-400'
+          const costColor = t.accent === 'rose' ? 'text-rose-400'
+            : t.accent === 'cyan' ? 'text-cyan-400'
+            : t.accent === 'blue' ? 'text-blue-400'
+            : t.accent === 'orange' ? 'text-orange-400'
+            : t.accent === 'emerald' ? 'text-emerald-400'
             : 'text-amber-400';
 
-          const qtyHtml = it.unit === 'flat'
-            ? ''
-            : '<input type="number" id="qty_' + it.id + '" min="0" max="2500" step="' + it.step + '" value="0" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-right text-xs font-bold text-white outline-none focus:border-amber-500" />' +
-              '<span class="text-[10px] text-slate-400 w-8">' + it.unit + '</span>';
-
-          const noteHtml = it.note
-            ? '<p class="text-[10px] text-orange-300/75 mt-1.5 leading-snug">' + it.note + '</p>'
-            : '';
+          const priceDisplay = t.includedZero ? '$0' : (checked ? fmt(t.price) : '$0');
 
           row.innerHTML =
-            '<div class="flex items-center justify-between gap-2">' +
-              '<label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">' +
-                '<input type="checkbox" id="chk_' + it.id + '" class="w-4 h-4 ' + accentClass + ' rounded shrink-0 cursor-pointer" />' +
+            '<label class="flex items-center justify-between gap-2.5 cursor-pointer">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<input type="checkbox" data-task="' + t.id + '" ' + (checked ? 'checked' : '') + ' class="w-4 h-4 ' + accentClass + ' rounded shrink-0 cursor-pointer" />' +
                 '<div class="min-w-0">' +
-                  '<div id="label_' + it.id + '" class="text-xs font-bold text-white truncate">' + it.label + '</div>' +
-                  '<div id="rate_' + it.id + '" class="text-[10px] text-slate-400">' + rateText + '</div>' +
+                  '<div class="text-xs font-bold text-white leading-snug">' + t.label + '</div>' +
+                  '<div class="text-[10px] text-slate-400">' + t.sub + '</div>' +
                 '</div>' +
-              '</label>' +
-              '<div class="flex items-center gap-1.5 shrink-0">' +
-                qtyHtml +
-                '<span id="cost_' + it.id + '" class="text-xs font-extrabold ' + costColor + ' w-16 text-right">$0</span>' +
               '</div>' +
-            '</div>' +
-            noteHtml;
+              '<span class="text-xs font-extrabold ' + costColor + ' shrink-0 text-right">' + priceDisplay + '</span>' +
+            '</label>';
 
-          container.appendChild(row);
-
-          const chk = document.getElementById('chk_' + it.id);
-          const qtyEl = document.getElementById('qty_' + it.id);
-
-          chk.addEventListener('change', (e) => {
-            const checked = e.target.checked;
-            state.selected[it.id].checked = checked;
-            state.selected[it.id].qty = checked ? it.def : 0;
-            if (qtyEl) qtyEl.value = state.selected[it.id].qty;
+          row.querySelector('input').addEventListener('change', (e) => {
+            state.checked[t.id] = e.target.checked;
             updateAll();
           });
 
-          if (qtyEl) {
-            qtyEl.addEventListener('input', (e) => {
-              const val = Math.max(0, Number(e.target.value) || 0);
-              state.selected[it.id].qty = val;
-              state.selected[it.id].checked = val > 0;
-              chk.checked = val > 0;
-              updateAll();
-            });
-          }
-        });
-      }
-
-      function syncInputsFromState() {
-        PRESETS[state.preset].items.forEach((it) => {
-          const st = state.selected[it.id] || { checked: false, qty: 0 };
-          const chk = document.getElementById('chk_' + it.id);
-          const qtyEl = document.getElementById('qty_' + it.id);
-          if (chk) chk.checked = st.checked;
-          if (qtyEl) qtyEl.value = st.qty;
+          container.appendChild(row);
         });
       }
 
       function updateAll() {
-        const m = getMult();
         const cityInfo = CITIES[state.city];
-        const presetInfo = PRESETS[state.preset];
+        const camp = cityInfo.camp;
+        const meta = PROJECT_META[state.preset];
+        const tasks = getTasksForCurrentState();
+        const prem = isPremActive();
 
-        // Update LFT Floor Tile Format Segmented Buttons
-        if (presetInfo.hasFormatToggle) {
-          const btn12 = document.getElementById('fmtBtn12x24');
-          const btn24 = document.getElementById('fmtBtn24x48');
-          const is24 = state.floorFormat === '24x48';
-          btn12.className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (!is24
-            ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-sm'
-            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
-          btn24.className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (is24
-            ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-sm'
-            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
-          document.getElementById('fmtRate12x24').textContent = '$' + (9 * m).toFixed(m === 1 ? 0 : 2);
-          document.getElementById('fmtRate24x48').textContent = '$' + (13 * m).toFixed(m === 1 ? 0 : 2);
-        }
+        renderWorkList();
 
         let total = 0;
         let selectedCount = 0;
-        const quoteItems = [];
+        const quoteLines = [];
 
-        presetInfo.items.forEach((it) => {
-          const st = state.selected[it.id] || { checked: false, qty: 0 };
-          const baseRate = getItemBaseRate(it);
-          const cost = st.checked
-            ? (it.unit === 'flat' ? baseRate * m : st.qty * baseRate * m)
-            : 0;
-          total += cost;
-          if (st.checked) selectedCount += 1;
-
-          // Keep dynamic LFT floor tile label & rate synced
-          if (it.dynamicFloorRate) {
-            const fmtLabel = state.floorFormat === '24x48' ? '24×48 in' : '12×24 in';
-            const lblEl = document.getElementById('label_' + it.id);
-            const rateEl = document.getElementById('rate_' + it.id);
-            if (lblEl) lblEl.textContent = 'LFT Floor Tile (' + fmtLabel + ')';
-            if (rateEl) rateEl.textContent = '$' + (baseRate * m).toFixed(2) + ' / sq. ft.';
-          } else if (it.unit !== 'flat') {
-            const rateEl = document.getElementById('rate_' + it.id);
-            if (rateEl) rateEl.textContent = '$' + (baseRate * m).toFixed(2) + ' / ' + it.unit;
-          }
-
-          const costEl = document.getElementById('cost_' + it.id);
-          if (costEl) costEl.textContent = fmt(cost);
-
-          const row = document.getElementById('row_' + it.id);
-          if (row) {
-            row.classList.remove('checked-amber', 'checked-rose', 'checked-cyan', 'checked-orange', 'checked-emerald');
-            if (st.checked) row.classList.add('checked-' + (it.accent || 'amber'));
-          }
-
-          if (st.checked) {
-            const itemTitle = it.dynamicFloorRate
-              ? 'LFT Floor Tile (' + (state.floorFormat === '24x48' ? '24x48 in' : '12x24 in') + ')'
-              : it.label;
-            const qtyDesc = it.unit === 'flat' ? '' : ' (' + st.qty + ' ' + it.unit + ')';
-            quoteItems.push('• ' + itemTitle + qtyDesc + ': ' + fmt(cost));
+        tasks.forEach((t) => {
+          if (isOn(t.id)) {
+            total += t.price;
+            selectedCount += 1;
+            const costStr = t.includedZero ? 'Included' : fmt(t.price);
+            quoteLines.push('• ' + t.enLabel + ': ' + costStr);
           }
         });
 
-        // Camp Badges
-        document.getElementById('camp1Badge').classList.toggle('hidden', cityInfo.camp === 2);
-        document.getElementById('camp2Controls').classList.toggle('hidden', cityInfo.camp === 1);
-        document.getElementById('camp2Controls').classList.toggle('flex', cityInfo.camp === 2);
-        document.getElementById('camp2BadgeVal').textContent = state.camp2Mult.toFixed(2);
+        // Header Camp Badges
+        document.getElementById('camp1Badge').classList.toggle('hidden', camp === 2);
+        document.getElementById('camp2Badge').classList.toggle('hidden', camp === 1);
+        document.getElementById('camp2Badge').classList.toggle('flex', camp === 2);
 
-        // Price & HUD
+        // Total Price & Internal Manager Payout Hint (NEVER in quote)
         document.getElementById('totalPrice').textContent = fmt(total);
         document.getElementById('selectedCountBadge').textContent = selectedCount + ' позицій';
-        const fmtNote = presetInfo.hasFormatToggle ? ' • ' + (state.floorFormat === '24x48' ? '24×48 in' : '12×24 in') : '';
-        document.getElementById('campNote').textContent = cityInfo.name + ' • Camp ' + cityInfo.camp + ' (x' + m.toFixed(2) + ') • ' + presetInfo.name + fmtNote;
 
-        document.getElementById('viewportTitle').textContent = presetInfo.name;
-        document.getElementById('viewportCityPill').textContent = state.city + ' x' + m.toFixed(2);
+        const payoutEl = document.getElementById('payoutHint');
+        if (camp === 1) {
+          payoutEl.textContent = 'Орієнтир майстру (−20% / −25%): ' + fmt(total * 0.80) + ' – ' + fmt(total * 0.75);
+        } else {
+          payoutEl.textContent = 'Орієнтир майстру (−20%): ' + fmt(total * 0.80);
+        }
+
+        const tierLabel = prem ? (meta.tierType === 'wedi' ? ' • Преміум Wedi' : ' • Преміум ЛА') : '';
+        document.getElementById('campNote').textContent = cityInfo.name + ' • Camp ' + camp + ' • ' + meta.name + tierLabel;
+
+        // 3D Viewport HUD
+        document.getElementById('viewportTitle').textContent = meta.name + (prem ? ' (Premium)' : '');
+        document.getElementById('viewportCityPill').textContent = state.city + ' • Camp ' + camp;
         document.getElementById('viewportShellBadge').textContent = selectedCount === 0 ? 'Чорнова кімната ($0)' : 'Активно шарів: ' + selectedCount;
         document.getElementById('viewportSubtitle').textContent = selectedCount === 0
-          ? 'Порожня чорнова оболонка — оберіть роботи зліва, щоб додати шари у 3D'
+          ? 'Порожня чорнова оболонка — оберіть роботи зліва або натисніть «Типовий пресет»'
           : 'Обертайте 3D-модель та використовуйте вибух-схему для демонстрації шарів клієнту';
 
-        // Legend
-        document.getElementById('legThinset').style.display = isOn('thinset') ? 'flex' : 'none';
-        document.getElementById('legGoBoard').style.display = isOn('wp') ? 'flex' : 'none';
-        document.getElementById('legRedGard').style.display = isOn('wp') ? 'flex' : 'none';
-        document.getElementById('legHeat').style.display = (isOn('heat') || isOn('ditra')) ? 'flex' : 'none';
-        const anyTile = isOn('wallTile') || isOn('mosaic') || isOn('backsplashTile') || isOn('floorTile') || isOn('fireplaceTile');
-        document.getElementById('legTile').style.display = anyTile ? 'flex' : 'none';
+        // Legend Visibility
+        document.getElementById('legWedi').style.display = (prem && (isOn('wediPkg') || isOn('prep'))) ? 'flex' : 'none';
+        document.getElementById('legRedGard').style.display = ((!prem && isOn('wp')) || (state.preset === 'bathroom' && isOn('prep') && state.bathSub !== 'wood_ditra')) ? 'flex' : 'none';
+        document.getElementById('legPrep').style.display = (isOn('prep') || isOn('level')) ? 'flex' : 'none';
+        document.getElementById('legHeat').style.display = isOn('heat') ? 'flex' : 'none';
+        document.getElementById('legTile').style.display = (isOn('tile') || isOn('wediPkg')) ? 'flex' : 'none';
 
-        // Client Quote Text (EN)
-        const lines = [
-          'Supplax Tile Installer — Project Estimate (Labor Only)',
-          'City: ' + cityInfo.name,
-          'Project: ' + presetInfo.name + (presetInfo.hasFormatToggle ? ' (' + (state.floorFormat === '24x48' ? '24x48 in' : '12x24 in') + ')' : ''),
-          '----------------------------------------',
-        ];
-        if (quoteItems.length === 0) {
-          lines.push('(No work items selected yet — select items on the left to build your quote)');
-        } else {
-          quoteItems.forEach((l) => lines.push(l));
+        // Dynamic Quote Generator (SMS & Email Tabs — NO payout hint, NO margin info)
+        const activeScopes = [];
+        tasks.forEach((t) => {
+          if (isOn(t.id) && !t.includedZero) {
+            activeScopes.push(t.enLabel);
+          }
+        });
+
+        let timeline = '2–4 business days';
+        let supplies = 'Finish tile, grout, trim profiles';
+        let systemDesc = 'Standard Installation';
+
+        if (state.preset === 'shower') {
+          timeline = '5–7 business days (incl. 24h flood test & curing)';
+          supplies = 'Wall & floor tile, grout, shower valve/trim, glass enclosure, Schluter edge trim';
+          systemDesc = prem
+            ? 'Premium Wedi System + Shimmed Plumb & Square Studs'
+            : (state.wallSub === 'durock' ? '1/2" Durock Cement Board + 2 Coats RedGard' : 'GoBoard / DensShield + 2 Coats RedGard');
+        } else if (state.preset === 'tub') {
+          timeline = '3–4 business days (incl. waterproofing & curing)';
+          supplies = 'Finish tile, grout, tub/shower valve trim, edge trim profiles';
+          systemDesc = prem
+            ? 'Premium Wedi System + Shimmed Plumb & Square Studs'
+            : (state.wallSub === 'durock' ? '1/2" Durock Cement Board + 2 Coats RedGard' : 'GoBoard / DensShield + 2 Coats RedGard');
+        } else if (state.preset === 'bathroom') {
+          timeline = isOn('demo') ? '2–3 business days' : '1–2 business days';
+          supplies = 'Finish floor tile, grout, transition strip';
+          systemDesc = state.bathSub === 'concrete'
+            ? 'Concrete Slab + Roll-on Crack Prevention Membrane (RedGard)'
+            : (state.bathSub === 'wood_durock' ? 'Wood Subfloor + 1/4" Durock + RedGard' : 'Wood Subfloor + Schluter-DITRA');
+        } else if (state.preset === 'lft') {
+          timeline = '3–5 business days';
+          supplies = 'Large-format tile, grout, floor transition strips';
+          systemDesc = camp === 2
+            ? (state.lftSubfloor === 'wood' ? 'Wood Subfloor + Schluter-DITRA (' + state.lftSize + ' in)' : 'Concrete Slab + Roll-on Membrane (' + state.lftSize + ' in)')
+            : ('Standard Subfloor (' + state.lftSize + ' in LFT)');
+        } else if (state.preset === 'backsplash') {
+          timeline = '1–2 business days';
+          supplies = 'Backsplash tile, grout, outlet extender spacers, edge trim';
+          systemDesc = isOn('demo') ? 'Demo + Drywall Repair & Tile Setting' : 'Clean Drywall Tile Setting';
+        } else if (state.preset === 'fireplace') {
+          timeline = '2–4 business days';
+          supplies = 'Finish tile/stone, grout, trim profiles';
+          systemDesc = prem ? 'LA Premium (Stud Shimming + HardieBacker + 24×48)' : (isOn('prep') ? 'HardieBacker Board + 24×48 Tile' : 'Flat Wall + 24×48 Tile');
         }
-        lines.push('----------------------------------------');
-        lines.push('Total Estimate (Labor Only): ' + fmt(total));
-        if (isOn('heat')) {
-          lines.push('Note: Heated floor electrical hookup & thermostat wiring must be completed separately by a licensed electrician.');
-        }
-        lines.push('\nStandard Curing Times:');
-        lines.push('• Light foot traffic: 24 hours');
-        lines.push('• Water exposure / heavy use: 72 hours');
-        document.getElementById('quotePreview').textContent = lines.join('\n');
+
+        const totalStr = fmt(total);
+        const smsBullets = activeScopes.length > 0
+          ? activeScopes.slice(0, 4).map((s) => '- ' + s).join('\n')
+          : '- (Select work items on the left to build scope)';
+
+        const emailBullets = activeScopes.length > 0
+          ? activeScopes.map((s) => '- ' + s).join('\n')
+          : '- (Select work items on the left to build scope)';
+
+        const lftExclusion = state.preset === 'lft'
+          ? '\n- Major floor leveling / self-leveling pour (if subfloor is severely out of flat) is quoted separately after on-site inspection.'
+          : '';
+
+        const smsText =
+          'Hi! Here is your Labor Only estimate for ' + meta.name + ' in ' + cityInfo.name + ' (' + state.sqft + ' sq.ft): ' + totalStr + '.\n\n' +
+          'What\'s included:\n' +
+          smsBullets + '\n' +
+          '- Daily cleanup & workmanship warranty\n\n' +
+          'Timeline: ~' + timeline + '.\n' +
+          'Homeowner provides ' + supplies + '. No upfront deposit needed to lock in a date.\n\n' +
+          'Would you like to schedule a quick on-site measurement this week?';
+
+        const emailText =
+          'Subject: Project Estimate — ' + meta.name + ' (' + cityInfo.name + ') | ' + totalStr + ' Labor Only\n\n' +
+          'Hello,\n\n' +
+          'Thank you for reaching out! Below is your detailed Labor Only estimate based on the selected project specifications.\n\n' +
+          '1. PROJECT OVERVIEW\n' +
+          '- Location: ' + cityInfo.name + '\n' +
+          '- Project Type: ' + meta.name + ' (' + state.sqft + ' sq. ft.)\n' +
+          '- System / Substrate: ' + systemDesc + '\n' +
+          '- Estimated Labor Total: ' + totalStr + ' (Labor Only)\n' +
+          '- Estimated Timeline: ' + timeline + '\n\n' +
+          '2. INCLUDED SCOPE OF WORK\n' +
+          '- Site Protection & Cleanup: Floor and adjacent area protection, dust control, and daily jobsite cleanup.\n' +
+          emailBullets + '\n' +
+          '- Final Walkthrough: Complete jobsite cleanup and client inspection upon completion.\n\n' +
+          '3. MATERIAL RESPONSIBILITIES\n' +
+          '- Supplied by Homeowner: ' + supplies + '.\n' +
+          '- Installation Labor: All labor listed above (setting materials/waterproofing supplied or billed per final on-site agreement).\n\n' +
+          '4. NOTES & EXCLUSIONS\n' +
+          '- Hidden structural, plumbing, or mold damage discovered after demolition is not included and will be reviewed and approved before proceeding.' +
+          lftExclusion + '\n' +
+          '- Complex layouts (herringbone, chevron), mosaic upgrades, or epoxy grout may require an estimate adjustment.\n\n' +
+          '5. TERMS & VALIDITY\n' +
+          '- Payment Terms: No upfront deposit required (payment upon agreed milestones & completion).\n' +
+          '- Workmanship warranty included. This estimate is valid for 30 days.\n\n' +
+          'Reply to this email or text us back to confirm measurements and lock in your start date.';
+
+        document.getElementById('quotePreview').textContent = state.quoteMode === 'email' ? emailText : smsText;
+        document.getElementById('copyBtnLabel').textContent = state.quoteMode === 'email' ? 'Скопіювати Email' : 'Скопіювати SMS';
+
+        document.getElementById('tabSMS').className = 'px-2.5 py-1 rounded-md text-[10px] transition cursor-pointer ' + (state.quoteMode === 'sms' ? 'font-extrabold bg-amber-500 text-slate-950' : 'font-bold text-slate-400 hover:text-white');
+        document.getElementById('tabEmail').className = 'px-2.5 py-1 rounded-md text-[10px] transition cursor-pointer ' + (state.quoteMode === 'email' ? 'font-extrabold bg-amber-500 text-slate-950' : 'font-bold text-slate-400 hover:text-white');
 
         try {
           rebuild3D();
@@ -1308,47 +1489,113 @@
 
       function switchPreset(key) {
         state.preset = key;
-        if (PRESETS[key].hasFormatToggle) {
-          state.floorFormat = PRESETS[key].defaultFormat || '24x48';
-        }
-        resetSelectedToZero();
+        state.sqft = PROJECT_META[key].defSqft;
+        state.checked = {}; // Empty by default ($0)
+        document.getElementById('projectSqftInput').value = state.sqft;
         document.querySelectorAll('.preset-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.preset === key);
         });
-        renderWorkList();
-        syncInputsFromState();
         updateAll();
         resetCamera();
+      }
+
+      function loadTypicalPreset() {
+        state.checked = {};
+        getTasksForCurrentState().forEach((t) => {
+          if (t.typical) state.checked[t.id] = true;
+        });
+        updateAll();
       }
 
       window.onload = function () {
         try {
           init3D();
         } catch (err) {
-          console.error('3D init error:', err);
+          console.error('WebGL/3D init fallback:', err);
         }
 
         document.getElementById('citySelect').addEventListener('change', (e) => {
           state.city = e.target.value;
+          if (getCamp() === 1) state.tier = 'standard';
+          // City Auto-Defaults for CHI & ATL
+          if (isChiOrAtl()) {
+            state.wallSub = 'durock';
+            if (state.bathSub === 'wood_ditra') state.bathSub = 'wood_durock';
+          } else {
+            state.wallSub = 'goboard';
+          }
           updateAll();
         });
-        document.getElementById('camp2Slider').addEventListener('input', (e) => {
-          state.camp2Mult = Number(e.target.value);
-          document.getElementById('camp2Input').value = state.camp2Mult.toFixed(2);
+
+        document.getElementById('wallBtnGoBoard').addEventListener('click', () => {
+          state.wallSub = 'goboard';
           updateAll();
         });
-        document.getElementById('camp2Input').addEventListener('input', (e) => {
-          state.camp2Mult = Math.max(1.0, Math.min(2.5, Number(e.target.value) || 1.35));
-          document.getElementById('camp2Slider').value = Math.min(1.6, Math.max(1.15, state.camp2Mult));
+
+        document.getElementById('wallBtnDurock').addEventListener('click', () => {
+          state.wallSub = 'durock';
+          updateAll();
+        });
+
+        document.getElementById('bathBtnConcrete').addEventListener('click', () => {
+          state.bathSub = 'concrete';
+          updateAll();
+        });
+
+        document.getElementById('bathBtnWoodDurock').addEventListener('click', () => {
+          state.bathSub = 'wood_durock';
+          updateAll();
+        });
+
+        document.getElementById('bathBtnWoodDitra').addEventListener('click', () => {
+          state.bathSub = 'wood_ditra';
+          updateAll();
+        });
+
+        document.getElementById('tabSMS').addEventListener('click', () => {
+          state.quoteMode = 'sms';
+          updateAll();
+        });
+
+        document.getElementById('tabEmail').addEventListener('click', () => {
+          state.quoteMode = 'email';
+          updateAll();
+        });
+
+        document.getElementById('projectSqftInput').addEventListener('input', (e) => {
+          state.sqft = Math.max(10, Number(e.target.value) || 10);
+          updateAll();
+        });
+
+        document.getElementById('tierBtnStd').addEventListener('click', () => {
+          state.tier = 'standard';
+          state.checked = {};
+          updateAll();
+        });
+
+        document.getElementById('tierBtnPrem').addEventListener('click', () => {
+          state.tier = 'premium';
+          state.checked = {};
           updateAll();
         });
 
         document.getElementById('fmtBtn12x24').addEventListener('click', () => {
-          state.floorFormat = '12x24';
+          state.lftSize = '12x24';
           updateAll();
         });
+
         document.getElementById('fmtBtn24x48').addEventListener('click', () => {
-          state.floorFormat = '24x48';
+          state.lftSize = '24x48';
+          updateAll();
+        });
+
+        document.getElementById('subBtnConcrete').addEventListener('click', () => {
+          state.lftSubfloor = 'concrete';
+          updateAll();
+        });
+
+        document.getElementById('subBtnWood').addEventListener('click', () => {
+          state.lftSubfloor = 'wood';
           updateAll();
         });
 
@@ -1357,21 +1604,11 @@
         });
 
         document.getElementById('resetZeroBtn').addEventListener('click', () => {
-          resetSelectedToZero();
-          syncInputsFromState();
+          state.checked = {};
           updateAll();
         });
 
-        document.getElementById('typicalSetBtn').addEventListener('click', () => {
-          resetSelectedToZero();
-          PRESETS[state.preset].items.forEach((it) => {
-            if (it.typical) {
-              state.selected[it.id] = { checked: true, qty: it.def };
-            }
-          });
-          syncInputsFromState();
-          updateAll();
-        });
+        document.getElementById('typicalSetBtn').addEventListener('click', loadTypicalPreset);
 
         document.getElementById('explodeSlider').addEventListener('input', (e) => {
           state.explode = Number(e.target.value);
@@ -1399,13 +1636,17 @@
           ta.select();
           try {
             document.execCommand('copy');
+            const lbl = document.getElementById('copyBtnLabel');
+            const orig = lbl.textContent;
+            lbl.textContent = 'Скопійовано!';
             const t = document.getElementById('toast');
             t.classList.remove('hidden');
             t.classList.add('toast-active');
             setTimeout(() => {
+              lbl.textContent = orig;
               t.classList.add('hidden');
               t.classList.remove('toast-active');
-            }, 2200);
+            }, 2000);
           } finally {
             document.body.removeChild(ta);
           }
