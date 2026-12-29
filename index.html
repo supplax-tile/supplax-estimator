@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplax Tile Installer - 3D Project Estimator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #080d1a;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: #1e293b;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 2px solid #080d1a;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    .preset-btn { transition: all 0.18s ease; }
+    .preset-btn.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #080d1a;
+      border-color: #fbbf24;
+      font-weight: 800;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.3);
+    }
+
+    .work-row { transition: border-color 0.18s ease, background-color 0.18s ease; }
+    .work-row.checked-amber { background-color: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.45); }
+    .work-row.checked-rose { background-color: rgba(244, 63, 94, 0.09); border-color: rgba(244, 63, 94, 0.48); }
+    .work-row.checked-cyan { background-color: rgba(6, 182, 212, 0.09); border-color: rgba(6, 182, 212, 0.48); }
+    .work-row.checked-orange { background-color: rgba(249, 115, 22, 0.10); border-color: rgba(249, 115, 22, 0.48); }
+    .work-row.checked-emerald { background-color: rgba(16, 185, 129, 0.09); border-color: rgba(16, 185, 129, 0.45); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-active { animation: toastIn 0.22s ease forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- TOP ARCHITECTURAL STUDIO HEADER -->
+  <header class="bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/90 sticky top-0 z-30">
+    <div class="max-w-[1720px] mx-auto px-4 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Brand (Restored Original Clean Amber/Orange Stacked-Layers Icon) -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20">
+          <svg width="20" height="20" class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
+            Supplax Tile Installer <span class="text-amber-400 font-bold">— 3D Project Estimator</span>
+          </h1>
+          <p class="text-[11px] text-slate-400">
+            Архітектурна 3D-студія • <span class="text-slate-200 font-semibold">Labor Only</span> • Старт з порожньої кімнати ($0)
+          </p>
+        </div>
+      </div>
+
+      <!-- 10 US Cities Selector (Camp 1 & Camp 2) -->
+      <div class="flex flex-wrap items-center gap-2.5 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Місто:</span>
+          <select id="citySelect" class="bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-500 cursor-pointer">
+            <optgroup label="Camp 1 — Стандарт (x1.00)">
+              <option value="DEN">Denver (DEN) — x1.00</option>
+              <option value="CHI">Chicago (CHI) — x1.00</option>
+              <option value="ATL">Atlanta (ATL) — x1.00</option>
+              <option value="DAL">Dallas (DAL) — x1.00</option>
+              <option value="SAC">Sacramento (SAC) — x1.00</option>
+            </optgroup>
+            <optgroup label="Camp 2 — Преміум (множник)">
+              <option value="SF">San Francisco (SF) — Преміум</option>
+              <option value="SD">San Diego (SD) — Преміум</option>
+              <option value="LA">Los Angeles (LA) — Преміум</option>
+              <option value="NY">New York (NY) — Преміум</option>
+              <option value="DC">Washington D.C. (DC) — Преміум</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div id="camp1Badge" class="flex items-center gap-1.5 pl-2 border-l border-slate-800">
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            Camp 1 • Стандарт x1.00
+          </span>
+        </div>
+
+        <div id="camp2Controls" class="hidden items-center gap-2 pl-2 border-l border-slate-800">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            Camp 2 • x<span id="camp2BadgeVal">1.35</span>
+          </span>
+          <input id="camp2Slider" type="range" min="1.15" max="1.60" step="0.05" value="1.35" class="w-20" />
+          <input id="camp2Input" type="number" min="1.00" max="2.50" step="0.05" value="1.35" class="w-14 bg-slate-950 border border-slate-700 text-amber-300 text-xs font-bold rounded px-1.5 py-0.5 text-center" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Project Presets Bar -->
+    <div class="border-t border-slate-800/80 bg-slate-900/60">
+      <div class="max-w-[1720px] mx-auto px-4 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Об'єкт:</span>
+          <button type="button" data-preset="shower" class="preset-btn active whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Walk-in Shower</button>
+          <button type="button" data-preset="tub" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Tub Surround</button>
+          <button type="button" data-preset="backsplash" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Kitchen Backsplash</button>
+          <button type="button" data-preset="bathroom" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Bathroom Floor</button>
+          <button type="button" data-preset="lft" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">LFT Floor</button>
+          <button type="button" data-preset="fireplace" class="preset-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/90 text-xs text-slate-200 cursor-pointer">Fireplace</button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="resetZeroBtn" type="button" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 hover:bg-slate-800 text-[11px] font-bold text-slate-300 transition cursor-pointer">
+            Скинути ($0)
+          </button>
+          <button id="typicalSetBtn" type="button" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-bold text-amber-300 transition cursor-pointer">
+            Типовий набір
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-[1720px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- LEFT SIDEBAR: PRICE + DYNAMIC LOGICAL WORK CHECKLIST -->
+    <aside class="lg:col-span-4 xl:col-span-4 space-y-3 order-2 lg:order-1">
+
+      <!-- Prominent Client Price Card -->
+      <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-amber-500/40 rounded-2xl p-5 shadow-2xl">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Орієнтовна ціна (Labor Only)</span>
+          <span id="selectedCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0 позицій</span>
+        </div>
+
+        <div id="totalPrice" class="text-4xl sm:text-5xl font-black tracking-tight text-white mt-1.5">$0</div>
+        <p class="text-[11px] font-medium text-emerald-300/95 mt-1.5">
+          Ціна вже для клієнта (наша маржа мінімум 20%–25%)
+        </p>
+        <p id="campNote" class="text-[10px] text-slate-400 mt-0.5">
+          Denver (DEN) • Camp 1 (x1.00) • Walk-in Shower
+        </p>
+
+        <button id="copyQuoteBtn" type="button"
+          class="w-full mt-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-lg shadow-amber-500/15 flex items-center justify-center gap-2 cursor-pointer">
+          <svg width="16" height="16" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          Скопіювати квоту (SMS / Email)
+        </button>
+      </section>
+
+      <!-- Dynamic Logical Work Selection List -->
+      <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 id="workListHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Роботи: Walk-in Shower</h2>
+          <span class="text-[10px] text-slate-400">Клік додає шар у 3D</span>
+        </div>
+
+        <!-- Floor Tile Format Switcher (Visible ONLY on LFT Floor) -->
+        <div id="floorFormatBox" class="hidden rounded-xl bg-slate-950/90 border border-amber-500/30 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-300">Формат плитки (LFT Floor)</span>
+            <span class="text-[10px] text-slate-400">Оберіть розмір плитки</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="fmtBtn12x24" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+              <div class="text-xs font-extrabold">12×24 in</div>
+              <div class="text-[10px] opacity-80"><span id="fmtRate12x24">$9</span> / sq. ft.</div>
+            </button>
+            <button id="fmtBtn24x48" type="button" class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer">
+              <div class="text-xs font-extrabold">24×48 in</div>
+              <div class="text-[10px] opacity-80"><span id="fmtRate24x48">$13</span> / sq. ft.</div>
+            </button>
+          </div>
+        </div>
+
+        <div id="workList" class="space-y-2">
+          <!-- Rendered dynamically per project -->
+        </div>
+      </section>
+
+      <!-- Live English Quote Preview -->
+      <section class="bg-slate-900/95 border border-slate-800 rounded-2xl p-4">
+        <div class="flex justify-between items-center mb-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Текст квоти (EN)</h3>
+          <span class="text-[10px] text-slate-500">24h / 72h curing</span>
+        </div>
+        <pre id="quotePreview" class="text-[10px] leading-relaxed font-sans whitespace-pre-wrap bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-300 max-h-44 overflow-y-auto"></pre>
+      </section>
+    </aside>
+
+    <!-- RIGHT MAIN VIEWPORT: PHOTOREALISTIC 3D STUDIO -->
+    <section class="lg:col-span-8 xl:col-span-8 order-1 lg:order-2 flex flex-col gap-3 lg:sticky lg:top-28">
+      <div class="relative bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl h-[480px] sm:h-[600px] lg:h-[740px]" id="viewportContainer">
+        <!-- Three.js Canvas mounts here -->
+
+        <!-- Top-Left Architectural HUD -->
+        <div class="absolute top-3 left-3 pointer-events-none bg-slate-950/80 backdrop-blur-md border border-slate-700/70 rounded-xl px-3.5 py-2.5 max-w-[75%]">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-400 flex items-center gap-2 flex-wrap">
+            <span id="viewportTitle">Walk-in Shower</span>
+            <span id="viewportCityPill" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 border border-slate-700 font-bold">DEN x1.00</span>
+            <span id="viewportShellBadge" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800/90 text-amber-300 border border-amber-500/30 font-semibold">Чорнова кімната ($0)</span>
+          </div>
+          <div class="text-[10px] text-slate-300 mt-1" id="viewportSubtitle">Порожня чорнова оболонка — оберіть роботи зліва, щоб додати шари у 3D</div>
+        </div>
+
+        <!-- Top-Right Reset Camera Button -->
+        <button id="resetCamBtn" type="button"
+          class="absolute top-3 right-3 bg-slate-950/85 hover:bg-slate-800 backdrop-blur-md border border-slate-700 text-xs font-semibold text-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+          <svg width="14" height="14" class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Скинути камеру
+        </button>
+
+        <!-- Bottom-Left Active Layers Legend -->
+        <div class="absolute bottom-14 left-3 pointer-events-none bg-slate-950/80 backdrop-blur-md border border-slate-700/70 rounded-xl px-3 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-300">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-800 border border-amber-600/60"></span>Bare Shell</span>
+          <span class="flex items-center gap-1.5" id="legThinset" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Thinset</span>
+          <span class="flex items-center gap-1.5" id="legGoBoard" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-500"></span>GoBoard</span>
+          <span class="flex items-center gap-1.5" id="legRedGard" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>RedGard</span>
+          <span class="flex items-center gap-1.5" id="legHeat" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>Ditra-Heat</span>
+          <span class="flex items-center gap-1.5" id="legTile" style="display:none"><span class="w-2.5 h-2.5 rounded-sm bg-stone-200 border border-slate-400"></span>Tile</span>
+        </div>
+
+        <!-- Bottom Overlay: Interactive Exploded View Slider -->
+        <div class="absolute bottom-3 left-3 right-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 rounded-xl px-3.5 py-2 flex items-center gap-3">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="text-[11px] font-bold text-white">Вибух-схема шарів</span>
+          </div>
+          <input id="explodeSlider" type="range" min="0" max="100" step="1" value="0" class="flex-1" />
+          <span id="explodeVal" class="text-[11px] font-extrabold text-amber-400 w-8 text-right">0%</span>
+          <button id="explodeToggleBtn" type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 cursor-pointer shrink-0">
+            Розкрити
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-2xl hidden z-50">
+    Квоту скопійовано в буфер обміну!
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. CITIES & DYNAMIC PROJECT PRESETS
+      // ==========================================
+      const CITIES = {
+        DEN: { name: 'Denver (DEN)', camp: 1 },
+        CHI: { name: 'Chicago (CHI)', camp: 1 },
+        ATL: { name: 'Atlanta (ATL)', camp: 1 },
+        DAL: { name: 'Dallas (DAL)', camp: 1 },
+        SAC: { name: 'Sacramento (SAC)', camp: 1 },
+        SF:  { name: 'San Francisco (SF)', camp: 2 },
+        SD:  { name: 'San Diego (SD)', camp: 2 },
+        LA:  { name: 'Los Angeles (LA)', camp: 2 },
+        NY:  { name: 'New York (NY)', camp: 2 },
+        DC:  { name: 'Washington D.C. (DC)', camp: 2 },
+      };
+
+      // Logical, project-specific work items (Camp 1 Labor-Only base rates)
+      const PRESETS = {
+        shower: {
+          name: 'Walk-in Shower',
+          items: [
+            { id: 'demo', label: 'Tile Demo', rate: 5.0, unit: 'sq. ft.', def: 95, step: 5, accent: 'amber', typical: true },
+            { id: 'wp', label: 'GoBoard / RedGard Waterproofing', rate: 4.0, unit: 'sq. ft.', def: 95, step: 5, accent: 'rose', typical: true },
+            { id: 'pan', label: 'Shower Pan', rate: 650, unit: 'flat', def: 1, step: 1, accent: 'amber', typical: true },
+            { id: 'niche', label: 'Shower Niche', rate: 250, unit: 'ea', def: 1, step: 1, accent: 'amber', typical: true },
+            { id: 'wallTile', label: 'Wall Tile', rate: 14.0, unit: 'sq. ft.', def: 95, step: 5, accent: 'amber', typical: true },
+            { id: 'mosaic', label: 'Mosaic Floor Tile', rate: 18.0, unit: 'sq. ft.', def: 18, step: 2, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 113, step: 5, accent: 'emerald', typical: true },
+          ],
+        },
+        tub: {
+          name: 'Tub Surround',
+          items: [
+            { id: 'demo', label: 'Tile Demo', rate: 5.0, unit: 'sq. ft.', def: 65, step: 5, accent: 'amber', typical: true },
+            { id: 'wp', label: 'GoBoard / RedGard Waterproofing', rate: 4.0, unit: 'sq. ft.', def: 65, step: 5, accent: 'rose', typical: true },
+            { id: 'niche', label: 'Shower Niche', rate: 250, unit: 'ea', def: 1, step: 1, accent: 'amber', typical: true },
+            { id: 'wallTile', label: 'Wall Tile', rate: 13.0, unit: 'sq. ft.', def: 65, step: 5, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 65, step: 5, accent: 'emerald', typical: true },
+          ],
+        },
+        backsplash: {
+          name: 'Kitchen Backsplash',
+          items: [
+            { id: 'demo', label: 'Tile Demo', rate: 4.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'amber', typical: false },
+            { id: 'thinset', label: 'Surface Prep / Thinset', rate: 3.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'amber', typical: true },
+            { id: 'backsplashTile', label: 'Backsplash Tile', rate: 16.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout (Затирка)', rate: 3.0, unit: 'sq. ft.', def: 35, step: 5, accent: 'emerald', typical: true },
+          ],
+        },
+        bathroom: {
+          name: 'Bathroom Floor',
+          items: [
+            { id: 'demo', label: 'Tile Demo', rate: 4.0, unit: 'sq. ft.', def: 45, step: 5, accent: 'amber', typical: true },
+            { id: 'thinset', label: 'Thinset / Leveling', rate: 3.5, unit: 'sq. ft.', def: 45, step: 5, accent: 'amber', typical: false },
+            { id: 'ditra', label: 'Waterproofing / Uncoupling', rate: 4.5, unit: 'sq. ft.', def: 45, step: 5, accent: 'orange', typical: false },
+            { id: 'heat', label: 'Heated Floor (Ditra-Heat)', rate: 14.0, unit: 'sq. ft.', def: 40, step: 5, accent: 'orange', typical: false, note: '*Підключення термостата — окремо ліцензованим електриком.' },
+            { id: 'floorTile', label: 'Floor Tile', rate: 10.0, unit: 'sq. ft.', def: 45, step: 5, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 45, step: 5, accent: 'emerald', typical: true },
+            { id: 'toilet', label: 'Toilet R&R', rate: 175, unit: 'flat', def: 1, step: 1, accent: 'amber', typical: true },
+          ],
+        },
+        lft: {
+          name: 'LFT Floor',
+          hasFormatToggle: true,
+          defaultFormat: '24x48',
+          items: [
+            { id: 'demo', label: 'Tile Demo', rate: 4.0, unit: 'sq. ft.', def: 180, step: 10, accent: 'amber', typical: false },
+            { id: 'thinset', label: 'Thinset / Leveling', rate: 4.0, unit: 'sq. ft.', def: 180, step: 10, accent: 'amber', typical: false },
+            { id: 'ditra', label: 'Uncoupling / Ditra', rate: 4.5, unit: 'sq. ft.', def: 180, step: 10, accent: 'orange', typical: false },
+            { id: 'heat', label: 'Heated Floor (Ditra-Heat)', rate: 14.0, unit: 'sq. ft.', def: 160, step: 10, accent: 'orange', typical: false, note: '*Підключення термостата — окремо ліцензованим електриком.' },
+            { id: 'floorTile', label: 'LFT Floor Tile', rate: 13.0, unit: 'sq. ft.', def: 180, step: 10, accent: 'amber', typical: true, dynamicFloorRate: true },
+            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 180, step: 10, accent: 'emerald', typical: true },
+          ],
+        },
+        fireplace: {
+          name: 'Fireplace',
+          items: [
+            { id: 'thinset', label: 'Surface Prep / Cement Board', rate: 4.0, unit: 'sq. ft.', def: 60, step: 5, accent: 'cyan', typical: true },
+            { id: 'fireplaceTile', label: 'Fireplace Surround Tile', rate: 18.0, unit: 'sq. ft.', def: 60, step: 5, accent: 'amber', typical: true },
+            { id: 'grout', label: 'Grout (Затирка)', rate: 2.5, unit: 'sq. ft.', def: 60, step: 5, accent: 'emerald', typical: true },
+          ],
+        },
+      };
+
+      const state = {
+        city: 'DEN',
+        camp2Mult: 1.35,
+        preset: 'shower',
+        floorFormat: '12x24', // '12x24' ($9) or '24x48' ($13)
+        explode: 0,
+        selected: {}, // { [itemId]: { checked: boolean, qty: number } }
+      };
+
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const getMult = () => (CITIES[state.city].camp === 2 ? state.camp2Mult : 1.0);
+      const isOn = (id) => Boolean(state.selected[id] && state.selected[id].checked);
+      const getItemBaseRate = (it) => (it.dynamicFloorRate ? (state.floorFormat === '24x48' ? 13.0 : 9.0) : it.rate);
+
+      function resetSelectedToZero() {
+        state.selected = {};
+        PRESETS[state.preset].items.forEach((it) => {
+          state.selected[it.id] = { checked: false, qty: 0 };
+        });
+      }
+
+      // ==========================================
+      // 2. 1024x1024 PROCEDURAL PBR TEXTURES
+      // ==========================================
+      const texCache = {};
+      function getCached(key, builder) {
+        if (!texCache[key]) texCache[key] = builder();
+        return texCache[key];
+      }
+
+      function configureTex(tex, rx, ry, isColor) {
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        if (rx || ry) tex.repeat.set(rx || 1, ry || 1);
+        tex.anisotropy = 8;
+        if (isColor) tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function getOSBPBR() {
+        return getCached('osb', () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          ctx.fillStyle = '#9c7246'; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = '#707070'; bCtx.fillRect(0, 0, S, S);
+          const tones = ['#b58957', '#8a6239', '#c49a68', '#78522d', '#a67b4d'];
+          for (let i = 0; i < 1600; i++) {
+            const x = (i * 197) % S, y = (i * 353) % S;
+            const w = 18 + (i % 46), h = 6 + (i % 14), ang = ((i % 7) - 3) * 0.28;
+            ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+            ctx.fillStyle = tones[i % tones.length]; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.restore();
+            bCtx.save(); bCtx.translate(x, y); bCtx.rotate(ang);
+            bCtx.fillStyle = i % 2 === 0 ? '#a8a8a8' : '#4a4a4a'; bCtx.fillRect(-w / 2, -h / 2, w, h); bCtx.restore();
+          }
+          ctx.strokeStyle = 'rgba(40, 24, 10, 0.55)'; ctx.lineWidth = 5;
+          ctx.strokeRect(2, 2, S - 4, S - 4);
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
+          };
+        });
+      }
+
+      function getDrywallPBR() {
+        return getCached('drywall', () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          ctx.fillStyle = '#9db3a2'; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, S, S);
+          ctx.fillStyle = 'rgba(232, 232, 226, 0.85)';
+          ctx.fillRect(S / 2 - 36, 0, 72, S);
+          ctx.fillRect(0, S / 2 - 32, S, 64);
+          bCtx.fillStyle = '#a0a0a0';
+          bCtx.fillRect(S / 2 - 36, 0, 72, S);
+          bCtx.fillRect(0, S / 2 - 32, S, 64);
+          [128, 384, 640, 896].forEach((x) => {
+            for (let y = 96; y < S; y += 160) {
+              ctx.fillStyle = 'rgba(228, 228, 222, 0.82)';
+              ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#475569';
+              ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
+          };
+        });
+      }
+
+      function getConcretePBR() {
+        return getCached('concrete', () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          ctx.fillStyle = '#737982'; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, S, S);
+          for (let i = 0; i < 2000; i++) {
+            const x = (i * 193) % S, y = (i * 389) % S, r = 4 + (i % 24);
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(15,23,42,0.045)';
+            ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            bCtx.fillStyle = i % 2 === 0 ? '#969696' : '#666666';
+            bCtx.fillRect(x, y, 6, 6);
+          }
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
+          };
+        });
+      }
+
+      function getWaterproofPBR(type) {
+        return getCached('wp_' + type, () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          if (type === 'redgard') {
+            ctx.fillStyle = '#c81e3a'; ctx.fillRect(0, 0, S, S);
+            bCtx.fillStyle = '#7d7d7d'; bCtx.fillRect(0, 0, S, S);
+            for (let i = 0; i < 550; i++) {
+              ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 113, 133, 0.16)' : 'rgba(136, 19, 55, 0.18)';
+              ctx.fillRect((i * 29) % S, 0, 8 + (i % 16), S);
+            }
+          } else {
+            ctx.fillStyle = '#155e75'; ctx.fillRect(0, 0, S, S);
+            bCtx.fillStyle = '#858585'; bCtx.fillRect(0, 0, S, S);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(S / 2 - 22, 0, 44, S);
+            ctx.fillRect(0, S / 2 - 22, S, 44);
+            ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 28; ctx.strokeRect(0, 0, S, S);
+            for (let y = 96; y < S; y += 170) {
+              [64, S / 2 - 48, S / 2 + 48, S - 64].forEach((x) => {
+                ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+                bCtx.fillStyle = '#d4d4d4'; bCtx.beginPath(); bCtx.arc(x, y, 12, 0, Math.PI * 2); bCtx.fill();
+              });
+            }
+          }
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
+          };
+        });
+      }
+
+      function getThinsetPBR() {
+        return getCached('thinset', () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          ctx.fillStyle = '#8d96a0'; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = '#242424'; bCtx.fillRect(0, 0, S, S);
+          for (let y = 0; y < S; y += 20) {
+            ctx.fillStyle = '#aeb6bf'; ctx.fillRect(0, y, S, 10);
+            ctx.fillStyle = '#68717a'; ctx.fillRect(0, y + 10, S, 10);
+            bCtx.fillStyle = '#eaeaea'; bCtx.fillRect(0, y, S, 10);
+          }
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
+          };
+        });
+      }
+
+      function getDitraPBR(withCable) {
+        return getCached('ditra_' + (withCable ? 'heat' : 'std'), () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          ctx.fillStyle = '#f97316'; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = '#252525'; bCtx.fillRect(0, 0, S, S);
+          for (let y = 10; y < S; y += 48) {
+            for (let x = 10; x < S; x += 48) {
+              ctx.fillStyle = '#c2410c'; ctx.fillRect(x, y, 28, 28);
+              ctx.fillStyle = '#fb923c'; ctx.fillRect(x + 4, y + 4, 20, 20);
+              bCtx.fillStyle = '#f0f0f0'; bCtx.fillRect(x + 2, y + 2, 24, 24);
+            }
+          }
+          if (withCable) {
+            ctx.strokeStyle = '#1d4ed8';
+            ctx.lineWidth = 14;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            for (let row = 0; row < 10; row++) {
+              const y = 48 + row * 96;
+              if (row === 0) ctx.moveTo(36, y);
+              else ctx.lineTo(row % 2 === 1 ? S - 36 : 36, y);
+              ctx.lineTo(row % 2 === 0 ? S - 36 : 36, y);
+            }
+            ctx.stroke();
+          }
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
+          };
+        });
+      }
+
+      function getTilePBR(style, showGrout) {
+        return getCached('tile_' + style + '_' + (showGrout ? 'g1' : 'g0'), () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          const r = document.createElement('canvas'); r.width = S; r.height = S;
+          const rCtx = r.getContext('2d');
+
+          let cols = 3, rows = 5, gap = showGrout ? 8 : 2;
+          let groutCol = showGrout ? '#94a3b8' : '#1e293b';
+          if (style === 'floor12x24') { cols = 4; rows = 8; gap = showGrout ? 7 : 2; groutCol = showGrout ? '#94a3b8' : '#1e293b'; }
+          if (style === 'floor24x48') { cols = 2; rows = 4; gap = showGrout ? 6 : 2; groutCol = showGrout ? '#64748b' : '#1e293b'; }
+          if (style === 'subway') { cols = 6; rows = 12; gap = showGrout ? 7 : 2; groutCol = showGrout ? '#cbd5e1' : '#334155'; }
+          if (style === 'fireplace') { cols = 2; rows = 3; gap = showGrout ? 5 : 2; groutCol = showGrout ? '#334155' : '#0f172a'; }
+
+          ctx.fillStyle = groutCol; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = showGrout ? '#181818' : '#101010'; bCtx.fillRect(0, 0, S, S);
+          rCtx.fillStyle = '#e8e8e8'; rCtx.fillRect(0, 0, S, S);
+
+          const cw = S / cols, ch = S / rows;
+          for (let row = 0; row < rows; row++) {
+            const offset = (style === 'subway' || style === 'floor12x24') && row % 2 === 1 ? cw / 2 : 0;
+            for (let col = -1; col <= cols; col++) {
+              const x = col * cw + offset + gap / 2;
+              const y = row * ch + gap / 2;
+              const w = cw - gap, h = ch - gap;
+              const seed = (row * 13 + col * 29 + 100) % 11;
+
+              if (style === 'fireplace') {
+                const v = 34 + seed * 2;
+                ctx.fillStyle = 'rgb(' + v + ',' + (v + 2) + ',' + (v + 6) + ')';
+              } else if (style === 'floor24x48') {
+                const v = 224 + seed;
+                ctx.fillStyle = 'rgb(' + v + ',' + (v - 2) + ',' + (v - 6) + ')';
+              } else if (style === 'subway') {
+                const v = 240 + (seed % 7);
+                ctx.fillStyle = 'rgb(' + v + ',' + (v + 1) + ',' + (v + 2) + ')';
+              } else {
+                const v = 242 + (seed % 6);
+                ctx.fillStyle = 'rgb(' + v + ',' + (v - 1) + ',' + (v - 3) + ')';
+              }
+              ctx.fillRect(x, y, w, h);
+
+              if (style === 'calacatta' || style === 'fireplace' || style === 'floor12x24' || style === 'floor24x48') {
+                ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+                for (let v = 0; v < 5; v++) {
+                  ctx.strokeStyle = style === 'fireplace'
+                    ? (v % 2 === 0 ? 'rgba(217, 170, 99, 0.24)' : 'rgba(226, 232, 240, 0.14)')
+                    : (v % 2 === 0 ? 'rgba(100, 116, 139, 0.18)' : 'rgba(180, 152, 108, 0.16)');
+                  ctx.lineWidth = 2 + (v % 4);
+                  ctx.beginPath();
+                  const sy = y + ((row * 53 + col * 71 + v * 61 + 400) % Math.max(20, Math.floor(h)));
+                  ctx.moveTo(x - 10, sy);
+                  ctx.bezierCurveTo(x + w * 0.3, sy - 40, x + w * 0.65, sy + 45, x + w + 10, sy - 18);
+                  ctx.stroke();
+                }
+                ctx.restore();
+              }
+              ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2;
+              ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+              bCtx.fillStyle = '#ffffff'; bCtx.fillRect(x + 2, y + 2, w - 4, h - 4);
+              rCtx.fillStyle = style === 'floor24x48' ? '#363636' : '#202020'; rCtx.fillRect(x + 2, y + 2, w - 4, h - 4);
+            }
+          }
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 1, 1, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 1, 1, false),
+            roughnessMap: configureTex(new THREE.CanvasTexture(r), 1, 1, false),
+          };
+        });
+      }
+
+      function getHexMosaicPBR(showGrout) {
+        return getCached('hex_' + (showGrout ? 'g1' : 'g0'), () => {
+          const S = 1024;
+          const c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d');
+          const b = document.createElement('canvas'); b.width = S; b.height = S;
+          const bCtx = b.getContext('2d');
+          ctx.fillStyle = showGrout ? '#64748b' : '#1e293b'; ctx.fillRect(0, 0, S, S);
+          bCtx.fillStyle = '#151515'; bCtx.fillRect(0, 0, S, S);
+          const r = 34, dx = r * 1.75, dy = r * 1.52;
+          const shades = ['#e2e8f0', '#f1f5f9', '#cbd5e1', '#f8fafc'];
+          for (let row = -1; row < S / dy + 2; row++) {
+            for (let col = -1; col < S / dx + 2; col++) {
+              const cx = col * dx + (row % 2 === 0 ? 0 : dx / 2);
+              const cy = row * dy;
+              const drawHex = (context, rad, fill) => {
+                context.beginPath();
+                for (let i = 0; i < 6; i++) {
+                  const a = (Math.PI / 3) * i - Math.PI / 6;
+                  const px = cx + rad * Math.cos(a), py = cy + rad * Math.sin(a);
+                  if (i === 0) context.moveTo(px, py); else context.lineTo(px, py);
+                }
+                context.closePath(); context.fillStyle = fill; context.fill();
+              };
+              drawHex(ctx, r - 3.5, shades[Math.abs(row * 5 + col * 3) % shades.length]);
+              drawHex(bCtx, r - 3.5, '#ffffff');
+            }
+          }
+          return {
+            map: configureTex(new THREE.CanvasTexture(c), 2, 2, true),
+            bumpMap: configureTex(new THREE.CanvasTexture(b), 2, 2, false),
+          };
+        });
+      }
+
+      // ==========================================
+      // 3. ARCHITECTURAL STUDIO 3D ENGINE
+      // ==========================================
+      let scene, camera, renderer, controls, rootGroup;
+      let explodableLayers = [];
+      let fireLight = null;
+      const clock = new THREE.Clock();
+
+      function createArchitecturalEnvMap(rendererInstance) {
+        const pmrem = new THREE.PMREMGenerator(rendererInstance);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x111827);
+
+        const win = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), new THREE.MeshBasicMaterial({ color: 0xfff3dc }));
+        win.position.set(12, 6, 4); win.lookAt(0, 2, 0); envScene.add(win);
+
+        const sky = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshBasicMaterial({ color: 0xdbeafe }));
+        sky.position.set(0, 14, 0); sky.rotation.x = Math.PI / 2; envScene.add(sky);
+
+        const fill = new THREE.Mesh(new THREE.PlaneGeometry(10, 8), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+        fill.position.set(-12, 5, 6); fill.lookAt(0, 2, 0); envScene.add(fill);
+
+        const rt = pmrem.fromScene(envScene, 0.04);
+        pmrem.dispose();
+        return rt.texture;
+      }
+
+      function init3D() {
+        const container = document.getElementById('viewportContainer');
+        if (!container || typeof THREE === 'undefined') return;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b1120);
+        scene.fog = new THREE.FogExp2(0x0b1120, 0.018);
+
+        camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 120);
+        camera.position.set(10, 7.2, 11.8);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        container.appendChild(renderer.domElement);
+
+        try { scene.environment = createArchitecturalEnvMap(renderer); } catch (e) {}
+
+        if (typeof THREE.OrbitControls === 'function') {
+          controls = new THREE.OrbitControls(camera, renderer.domElement);
+          controls.enableDamping = true;
+          controls.dampingFactor = 0.06;
+          controls.maxPolarAngle = Math.PI / 2 - 0.02;
+          controls.minDistance = 4;
+          controls.maxDistance = 28;
+        }
+
+        scene.add(new THREE.HemisphereLight(0xf8fafc, 0x1e293b, 0.55));
+        const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.25);
+        keyLight.position.set(11, 17, 13);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(2048, 2048);
+        keyLight.shadow.camera.near = 2; keyLight.shadow.camera.far = 45;
+        keyLight.shadow.camera.left = -12; keyLight.shadow.camera.right = 12;
+        keyLight.shadow.camera.top = 12; keyLight.shadow.camera.bottom = -12;
+        keyLight.shadow.bias = -0.0004; keyLight.shadow.normalBias = 0.02;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xbae6fd, 0.45);
+        rimLight.position.set(-12, 9, -10);
+        scene.add(rimLight);
+
+        const studioFloor = new THREE.Mesh(
+          new THREE.PlaneGeometry(50, 50),
+          new THREE.MeshStandardMaterial({ color: 0x090f1d, roughness: 0.9, metalness: 0.05 })
+        );
+        studioFloor.rotation.x = -Math.PI / 2;
+        studioFloor.position.y = -0.24;
+        studioFloor.receiveShadow = true;
+        scene.add(studioFloor);
+
+        const grid = new THREE.GridHelper(32, 32, 0x1e293b, 0x111827);
+        grid.position.y = -0.23;
+        scene.add(grid);
+
+        rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        window.addEventListener('resize', () => {
+          if (!container.clientWidth || !container.clientHeight) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          if (fireLight) {
+            fireLight.intensity = 2.0 + Math.sin(t * 10.2) * 0.4 + Math.cos(t * 15.7) * 0.25;
+          }
+          if (controls) controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      function applyExplodeOffsets() {
+        const f = state.explode / 100;
+        explodableLayers.forEach((item) => {
+          item.mesh.position.set(
+            item.basePos.x + item.offset.x * f,
+            item.basePos.y + item.offset.y * f,
+            item.basePos.z + item.offset.z * f
+          );
+        });
+      }
+
+      function addBox(w, h, d, x, y, z, mat, ox, oy, oz) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        rootGroup.add(mesh);
+        if (ox || oy || oz) {
+          explodableLayers.push({ mesh: mesh, basePos: { x, y, z }, offset: { x: ox || 0, y: oy || 0, z: oz || 0 } });
+        }
+        return mesh;
+      }
+
+      function addCyl(rt, rb, h, x, y, z, mat, rx, rz) {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 24), mat);
+        mesh.position.set(x, y, z);
+        if (rx) mesh.rotation.x = rx;
+        if (rz) mesh.rotation.z = rz;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        rootGroup.add(mesh);
+        return mesh;
+      }
+
+      function rebuild3D() {
+        if (!rootGroup) return;
+        while (rootGroup.children.length > 0) {
+          const obj = rootGroup.children[0];
+          if (obj.geometry) obj.geometry.dispose();
+          rootGroup.remove(obj);
+        }
+        explodableLayers = [];
+        fireLight = null;
+
+        const showGrout = isOn('grout');
+        const osbPBR = getOSBPBR();
+        const osbMat = new THREE.MeshStandardMaterial({ map: osbPBR.map, bumpMap: osbPBR.bumpMap, bumpScale: 0.03, roughness: 0.92 });
+        const drywallPBR = getDrywallPBR();
+        const drywallMat = new THREE.MeshStandardMaterial({ map: drywallPBR.map, bumpMap: drywallPBR.bumpMap, bumpScale: 0.02, roughness: 0.9 });
+        const concretePBR = getConcretePBR();
+        const concreteMat = new THREE.MeshStandardMaterial({ map: concretePBR.map, bumpMap: concretePBR.bumpMap, bumpScale: 0.03, roughness: 0.88 });
+        const thinsetPBR = getThinsetPBR();
+        const thinsetMat = new THREE.MeshStandardMaterial({ map: thinsetPBR.map, bumpMap: thinsetPBR.bumpMap, bumpScale: 0.04, roughness: 0.9 });
+        const goBoardPBR = getWaterproofPBR('goboard');
+        const goBoardMat = new THREE.MeshStandardMaterial({ map: goBoardPBR.map, bumpMap: goBoardPBR.bumpMap, bumpScale: 0.025, roughness: 0.78 });
+        const redGardPBR = getWaterproofPBR('redgard');
+        const redGardMat = new THREE.MeshStandardMaterial({ map: redGardPBR.map, bumpMap: redGardPBR.bumpMap, bumpScale: 0.025, roughness: 0.32 });
+        const ditraHeatPBR = getDitraPBR(true);
+        const ditraHeatMat = new THREE.MeshStandardMaterial({ map: ditraHeatPBR.map, bumpMap: ditraHeatPBR.bumpMap, bumpScale: 0.04, roughness: 0.58 });
+        const ditraStdPBR = getDitraPBR(false);
+        const ditraStdMat = new THREE.MeshStandardMaterial({ map: ditraStdPBR.map, bumpMap: ditraStdPBR.bumpMap, bumpScale: 0.04, roughness: 0.58 });
+
+        const calacattaPBR = getTilePBR('calacatta', showGrout);
+        const calacattaMat = new THREE.MeshPhysicalMaterial({ map: calacattaPBR.map, bumpMap: calacattaPBR.bumpMap, roughnessMap: calacattaPBR.roughnessMap, bumpScale: 0.03, roughness: 0.16, clearcoat: 0.85, clearcoatRoughness: 0.12 });
+        const subwayPBR = getTilePBR('subway', showGrout);
+        const subwayMat = new THREE.MeshPhysicalMaterial({ map: subwayPBR.map, bumpMap: subwayPBR.bumpMap, roughnessMap: subwayPBR.roughnessMap, bumpScale: 0.035, roughness: 0.12, clearcoat: 0.95, clearcoatRoughness: 0.08 });
+        const isLft24x48 = state.preset === 'lft' && state.floorFormat === '24x48';
+        const floorStyle = isLft24x48 ? 'floor24x48' : 'floor12x24';
+        const floorTilePBR = getTilePBR(floorStyle, showGrout);
+        const floorTileMat = new THREE.MeshPhysicalMaterial({ map: floorTilePBR.map, bumpMap: floorTilePBR.bumpMap, roughnessMap: floorTilePBR.roughnessMap, bumpScale: 0.028, roughness: isLft24x48 ? 0.22 : 0.18, clearcoat: 0.65, clearcoatRoughness: 0.18 });
+        const fpStonePBR = getTilePBR('fireplace', showGrout);
+        const fpStoneMat = new THREE.MeshPhysicalMaterial({ map: fpStonePBR.map, bumpMap: fpStonePBR.bumpMap, roughnessMap: fpStonePBR.roughnessMap, bumpScale: 0.03, roughness: 0.22, clearcoat: 0.65, clearcoatRoughness: 0.16 });
+        const hexPBR = getHexMosaicPBR(showGrout);
+        const hexMat = new THREE.MeshPhysicalMaterial({ map: hexPBR.map, bumpMap: hexPBR.bumpMap, bumpScale: 0.04, roughness: 0.22, clearcoat: 0.55 });
+
+        const matteBlack = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.32, metalness: 0.85 });
+        const brushedBrass = new THREE.MeshStandardMaterial({ color: 0xd4a853, roughness: 0.28, metalness: 0.92 });
+        const stainless = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.95 });
+        const whiteOak = new THREE.MeshStandardMaterial({ color: 0xb6895b, roughness: 0.68, metalness: 0.02 });
+        const porcelainWhite = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.1, clearcoat: 0.9, clearcoatRoughness: 0.08 });
+        const framelessGlass = new THREE.MeshPhysicalMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.24, roughness: 0.04, metalness: 0.05, clearcoat: 1.0 });
+
+        // 1. WALK-IN SHOWER
+        if (state.preset === 'shower') {
+          const L = 5.2, W = 3.6, H = 7.6;
+          addBox(L + 0.36, 0.22, W + 0.36, 0, -0.11, 0, osbMat);
+          addBox(L + 0.36, H, 0.18, 0, H / 2, -W / 2 - 0.09, drywallMat);
+          addBox(0.18, H, W + 0.18, -L / 2 - 0.09, H / 2, 0, drywallMat);
+          // Bare plumbing stub-outs
+          addCyl(0.05, 0.05, 0.35, -L / 2 + 0.12, 6.4, 0, brushedBrass, 0, Math.PI / 2);
+          addCyl(0.07, 0.07, 0.25, -L / 2 + 0.1, 3.8, 0, brushedBrass, 0, Math.PI / 2);
+
+          if (isOn('wp')) {
+            addBox(L, H, 0.04, 0, H / 2, -W / 2 + 0.02, goBoardMat, 0, 0, 0.55);
+            addBox(0.04, H, W, -L / 2 + 0.02, H / 2, 0, goBoardMat, 0.55, 0, 0);
+            addBox(L, H, 0.03, 0, H / 2, -W / 2 + 0.065, redGardMat, 0, 0, 1.15);
+            addBox(0.03, H, W, -L / 2 + 0.065, H / 2, 0, redGardMat, 1.15, 0, 0);
+          }
+          if (isOn('pan')) {
+            addBox(L, 0.14, W, 0, 0.07, 0, concreteMat, 0, 0.45, 0);
+            addBox(L, 0.44, 0.28, 0, 0.22, W / 2 - 0.14, isOn('wallTile') ? calacattaMat : drywallMat, 0, 0.9, 0.35);
+            addBox(L * 0.62, 0.03, 0.24, 0, 0.21, -W / 2 + 0.42, stainless, 0, 1.45, 0);
+          }
+          if (isOn('mosaic')) {
+            addBox(L, 0.06, W, 0, isOn('pan') ? 0.17 : 0.05, 0, hexMat, 0, 1.35, 0);
+          }
+          if (isOn('wallTile')) {
+            const z = isOn('wp') ? 0.11 : 0.03;
+            addBox(L, H, 0.06, 0, H / 2, -W / 2 + z, calacattaMat, 0, 0, 1.85);
+            addBox(0.06, H, W, -L / 2 + z, H / 2, 0, calacattaMat, 1.85, 0, 0);
+            // Architectural glass & matte-black fixtures appear with finished shower tile
+            addBox(0.08, 0.08, 1.2, -L / 2 + 0.65, 6.75, 0, matteBlack);
+            addCyl(0.45, 0.45, 0.06, -L / 2 + 1.15, 6.68, 0, matteBlack);
+            addBox(0.32, 0.32, 0.1, -L / 2 + 0.15, 3.8, 0, matteBlack);
+            addBox(L * 0.56, H - 0.5, 0.06, -L / 2 + L * 0.28, (H - 0.5) / 2 + 0.35, W / 2 - 0.14, framelessGlass, 0, 0, 1.2);
+            addBox(0.14, 0.18, 0.12, -L / 2 + 0.12, 1.8, W / 2 - 0.14, matteBlack, 0, 0, 1.2);
+            addBox(0.14, 0.18, 0.12, -L / 2 + 0.12, 5.8, W / 2 - 0.14, matteBlack, 0, 0, 1.2);
+            addCyl(0.035, 0.035, 1.2, -L / 2 + L * 0.52, 3.6, W / 2 - 0.14, brushedBrass);
+          }
+          if (isOn('niche')) {
+            const nZ = -W / 2 + (isOn('wallTile') ? 0.14 : 0.05);
+            addBox(1.85, 1.15, 0.2, 0, 4.35, nZ, matteBlack, 0, 0, 2.25);
+            addBox(1.7, 1.0, 0.16, 0, 4.35, nZ + 0.03, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.45 }), 0, 0, 2.3);
+          }
+        }
+
+        // 2. TUB SURROUND
+        else if (state.preset === 'tub') {
+          const L = 5.2, W = 2.8, H = 6.8;
+          addBox(L + 0.36, 0.22, W + 0.36, 0, -0.11, 0, osbMat);
+          addBox(L + 0.36, H, 0.18, 0, H / 2, -W / 2 - 0.09, drywallMat);
+          addBox(0.18, H, W + 0.18, -L / 2 - 0.09, H / 2, 0, drywallMat);
+          addBox(0.18, H, W + 0.18, L / 2 + 0.09, H / 2, 0, drywallMat);
+          addBox(L - 0.06, 1.45, W - 0.06, 0, 0.72, 0, porcelainWhite);
+          addBox(L - 0.48, 0.95, W - 0.48, 0, 1.02, 0, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.15 }));
+          addCyl(0.05, 0.05, 0.55, -L / 2 + 0.32, 1.85, 0, brushedBrass, 0, Math.PI / 2);
+
+          if (isOn('wp')) {
+            addBox(L, H - 1.4, 0.04, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.02, goBoardMat, 0, 0, 0.55);
+            addBox(0.04, H - 1.4, W, -L / 2 + 0.02, 1.4 + (H - 1.4) / 2, 0, goBoardMat, 0.55, 0, 0);
+            addBox(0.04, H - 1.4, W, L / 2 - 0.02, 1.4 + (H - 1.4) / 2, 0, goBoardMat, -0.55, 0, 0);
+            addBox(L, H - 1.4, 0.03, 0, 1.4 + (H - 1.4) / 2, -W / 2 + 0.065, redGardMat, 0, 0, 1.1);
+            addBox(0.03, H - 1.4, W, -L / 2 + 0.065, 1.4 + (H - 1.4) / 2, 0, redGardMat, 1.1, 0, 0);
+            addBox(0.03, H - 1.4, W, L / 2 - 0.065, 1.4 + (H - 1.4) / 2, 0, redGardMat, -1.1, 0, 0);
+          }
+          if (isOn('wallTile')) {
+            const z = isOn('wp') ? 0.11 : 0.03;
+            addBox(L, H - 1.4, 0.06, 0, 1.4 + (H - 1.4) / 2, -W / 2 + z, calacattaMat, 0, 0, 1.75);
+            addBox(0.06, H - 1.4, W, -L / 2 + z, 1.4 + (H - 1.4) / 2, 0, calacattaMat, 1.75, 0, 0);
+            addBox(0.06, H - 1.4, W, L / 2 - z, 1.4 + (H - 1.4) / 2, 0, calacattaMat, -1.75, 0, 0);
+          }
+          if (isOn('niche')) {
+            addBox(1.65, 1.05, 0.2, 0, 4.1, -W / 2 + (isOn('wallTile') ? 0.14 : 0.05), matteBlack, 0, 0, 2.05);
+            addBox(1.5, 0.9, 0.16, 0, 4.1, -W / 2 + (isOn('wallTile') ? 0.17 : 0.08), new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.4 }), 0, 0, 2.1);
+          }
+        }
+
+        // 3. KITCHEN BACKSPLASH
+        else if (state.preset === 'backsplash') {
+          const L = 10.4, H = 2.2;
+          const shakerNavy = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+          addBox(L, 2.8, 2.2, 0, 1.4, 0.9, shakerNavy);
+          [-3.8, -1.3, 1.3, 3.8].forEach((x) => {
+            addBox(2.2, 2.2, 0.08, x, 1.4, 2.02, shakerNavy);
+            addBox(0.06, 0.65, 0.08, x + 0.8, 1.9, 2.09, brushedBrass);
+          });
+          addBox(L + 0.25, 0.16, 2.45, 0, 2.88, 0.95, porcelainWhite);
+          addBox(2.2, 0.05, 1.4, 0, 2.97, 0.95, stainless);
+          addCyl(0.05, 0.05, 1.2, 0, 3.55, 0.3, stainless);
+          addBox(L, H + 0.4, 0.2, 0, 3.0 + H / 2, -0.1, drywallMat);
+          addBox(L, 2.4, 1.25, 0, 6.3, 0.42, shakerNavy);
+          addBox(L - 0.4, 0.04, 0.08, 0, 5.12, 0.22, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfbbf24, emissiveIntensity: 0.9 }));
+
+          if (isOn('thinset')) {
+            addBox(L, H, 0.04, 0, 2.96 + H / 2, 0.02, thinsetMat, 0, 0, 0.6);
+          }
+          if (isOn('backsplashTile')) {
+            addBox(L, H, 0.06, 0, 2.96 + H / 2, isOn('thinset') ? 0.07 : 0.03, subwayMat, 0, 0, 1.5);
+          }
+          if (isOn('outlets') || isOn('backsplashTile')) {
+            [-3.4, 0, 3.4].forEach((x) => {
+              addBox(0.32, 0.48, 0.08, x, 3.68, isOn('backsplashTile') ? 0.12 : 0.04, porcelainWhite, 0, 0, 1.75);
+            });
+          }
+        }
+
+        // 4. BATHROOM FLOOR
+        else if (state.preset === 'bathroom') {
+          const L = 7.4, W = 6.2;
+          addBox(L, 0.24, W, 0, -0.12, 0, osbMat);
+          addBox(L, 7.2, 0.2, 0, 3.6, -W / 2 - 0.1, drywallMat);
+          if (isOn('vanity') || isOn('floorTile')) {
+            addBox(3.4, 1.7, 1.75, -L / 2 + 1.9, 1.8, -W / 2 + 0.9, whiteOak);
+            addBox(3.5, 0.14, 1.85, -L / 2 + 1.9, 2.72, -W / 2 + 0.9, porcelainWhite);
+            addCyl(0.58, 0.46, 0.36, -L / 2 + 1.9, 2.96, -W / 2 + 0.95, porcelainWhite);
+            addCyl(0.04, 0.04, 0.45, -L / 2 + 1.9, 3.0, -W / 2 + 0.35, brushedBrass);
+            addBox(2.9, 2.6, 0.08, -L / 2 + 1.9, 5.0, -W / 2 + 0.06, new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfde68a, emissiveIntensity: 0.6 }));
+            addBox(2.75, 2.45, 0.06, -L / 2 + 1.9, 5.0, -W / 2 + 0.11, new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.04 }));
+          }
+
+          let y = 0.02;
+          if (isOn('thinset')) {
+            addBox(L - 0.02, 0.06, W - 0.02, 0, y + 0.03, 0, thinsetMat, 0, 0.5, 0);
+            y += 0.07;
+          }
+          if (isOn('ditra')) {
+            addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, ditraStdMat, 0, 0.95, 0);
+            y += 0.06;
+          }
+          if (isOn('heat')) {
+            addBox(L * 0.78, 0.05, W * 0.78, 0, y + 0.025, 0.25, ditraHeatMat, 0, 1.4, 0);
+            y += 0.06;
+          }
+          if (isOn('floorTile')) {
+            addBox(L, 0.08, W, 0, y + 0.04, 0, floorTileMat, 0, 2.15, 0);
+          }
+          if (isOn('toilet')) {
+            addBox(1.15, 1.25, 1.55, L / 2 - 1.35, y + 0.68, -W / 2 + 1.15, porcelainWhite, 0, 0.4, 0);
+            addBox(1.2, 1.35, 0.58, L / 2 - 1.35, y + 1.9, -W / 2 + 0.52, porcelainWhite, 0, 0.4, 0);
+          }
+        }
+
+        // 5. LFT FLOOR
+        else if (state.preset === 'lft') {
+          const L = 10.6, W = 8.4;
+          addBox(L, 0.24, W, 0, -0.12, 0, concreteMat);
+          addBox(L, 5.5, 0.2, 0, 2.75, -W / 2 - 0.1, drywallMat);
+          addBox(L, 0.38, 0.08, 0, 0.35, -W / 2 + 0.04, porcelainWhite);
+
+          let y = 0.02;
+          if (isOn('thinset')) {
+            addBox(L - 0.02, 0.06, W - 0.02, 0, y + 0.03, 0, thinsetMat, 0, 0.5, 0);
+            y += 0.07;
+          }
+          if (isOn('ditra')) {
+            addBox(L - 0.04, 0.05, W - 0.04, 0, y + 0.025, 0, ditraStdMat, 0, 0.95, 0);
+            y += 0.06;
+          }
+          if (isOn('heat')) {
+            addBox(L * 0.82, 0.05, W * 0.82, 0, y + 0.025, 0.2, ditraHeatMat, 0, 1.4, 0);
+            y += 0.06;
+          }
+          if (isOn('floorTile')) {
+            addBox(L, 0.08, W, 0, y + 0.04, 0, floorTileMat, 0, 2.15, 0);
+          }
+        }
+
+        // 6. FIREPLACE
+        else if (state.preset === 'fireplace') {
+          const L = 5.4, H = 9.2;
+          addBox(L, H, 1.45, 0, H / 2, -0.72, drywallMat);
+          addBox(L + 1.8, 0.2, 2.6, 0, -0.1, 0.2, osbMat);
+
+          if (isOn('thinset')) {
+            addBox(L, H, 0.05, 0, H / 2, 0.03, goBoardMat, 0, 0, 0.55);
+          }
+          if (isOn('fireplaceTile')) {
+            addBox(L, H, 0.09, 0, H / 2, isOn('thinset') ? 0.09 : 0.045, fpStoneMat, 0, 0, 1.65);
+            addBox(L + 0.9, 0.52, 0.82, 0, 3.95, 0.45, whiteOak, 0, 0, 2.1);
+          }
+
+          // Firebox opening (always visible as rough-in, dressed with trim when tiled)
+          addBox(3.9, 1.75, 0.32, 0, 1.85, 0.15, matteBlack, 0, 0, 1.85);
+          addBox(3.5, 1.3, 0.2, 0, 1.85, 0.23, new THREE.MeshStandardMaterial({ color: 0x1c1917, emissive: 0xea580c, emissiveIntensity: 0.85 }), 0, 0, 1.9);
+          addBox(3.55, 1.35, 0.04, 0, 1.85, 0.34, framelessGlass, 0, 0, 1.94);
+
+          fireLight = new THREE.PointLight(0xff7a1a, 2.0, 10);
+          fireLight.position.set(0, 1.95, 1.5);
+          rootGroup.add(fireLight);
+        }
+
+        applyExplodeOffsets();
+      }
+
+      function resetCamera() {
+        if (!camera || !controls) return;
+        if (state.preset === 'fireplace') {
+          camera.position.set(7.6, 6.2, 12.8); controls.target.set(0, 4.2, 0);
+        } else if (state.preset === 'backsplash') {
+          camera.position.set(6.8, 5.8, 11.2); controls.target.set(0, 3.8, 0);
+        } else if (state.preset === 'lft') {
+          camera.position.set(11.5, 8.2, 12.5); controls.target.set(0, 0.4, 0);
+        } else {
+          camera.position.set(9.6, 7.2, 11.4); controls.target.set(0, 2.6, 0);
+        }
+        controls.update();
+      }
+
+      // ==========================================
+      // 4. DYNAMIC WORK LIST RENDER & PRICING
+      // ==========================================
+      function renderWorkList() {
+        const presetInfo = PRESETS[state.preset];
+        document.getElementById('workListHeading').textContent = 'Роботи: ' + presetInfo.name;
+        document.getElementById('floorFormatBox').classList.toggle('hidden', !presetInfo.hasFormatToggle);
+
+        const container = document.getElementById('workList');
+        container.innerHTML = '';
+
+        presetInfo.items.forEach((it) => {
+          const row = document.createElement('div');
+          row.className = 'work-row rounded-xl bg-slate-950/70 border border-slate-800 p-2.5';
+          row.id = 'row_' + it.id;
+
+          const baseRate = getItemBaseRate(it);
+          const rateText = it.unit === 'flat'
+            ? fmt(baseRate) + ' flat'
+            : '$' + baseRate.toFixed(2) + ' / ' + it.unit;
+
+          const accentClass = it.accent === 'rose' ? 'accent-rose-500'
+            : it.accent === 'cyan' ? 'accent-cyan-500'
+            : it.accent === 'orange' ? 'accent-orange-500'
+            : it.accent === 'emerald' ? 'accent-emerald-400'
+            : 'accent-amber-500';
+
+          const costColor = it.accent === 'rose' ? 'text-rose-400'
+            : it.accent === 'cyan' ? 'text-cyan-400'
+            : it.accent === 'orange' ? 'text-orange-400'
+            : it.accent === 'emerald' ? 'text-emerald-400'
+            : 'text-amber-400';
+
+          const qtyHtml = it.unit === 'flat'
+            ? ''
+            : '<input type="number" id="qty_' + it.id + '" min="0" max="2500" step="' + it.step + '" value="0" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-right text-xs font-bold text-white outline-none focus:border-amber-500" />' +
+              '<span class="text-[10px] text-slate-400 w-8">' + it.unit + '</span>';
+
+          const noteHtml = it.note
+            ? '<p class="text-[10px] text-orange-300/75 mt-1.5 leading-snug">' + it.note + '</p>'
+            : '';
+
+          row.innerHTML =
+            '<div class="flex items-center justify-between gap-2">' +
+              '<label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">' +
+                '<input type="checkbox" id="chk_' + it.id + '" class="w-4 h-4 ' + accentClass + ' rounded shrink-0 cursor-pointer" />' +
+                '<div class="min-w-0">' +
+                  '<div id="label_' + it.id + '" class="text-xs font-bold text-white truncate">' + it.label + '</div>' +
+                  '<div id="rate_' + it.id + '" class="text-[10px] text-slate-400">' + rateText + '</div>' +
+                '</div>' +
+              '</label>' +
+              '<div class="flex items-center gap-1.5 shrink-0">' +
+                qtyHtml +
+                '<span id="cost_' + it.id + '" class="text-xs font-extrabold ' + costColor + ' w-16 text-right">$0</span>' +
+              '</div>' +
+            '</div>' +
+            noteHtml;
+
+          container.appendChild(row);
+
+          const chk = document.getElementById('chk_' + it.id);
+          const qtyEl = document.getElementById('qty_' + it.id);
+
+          chk.addEventListener('change', (e) => {
+            const checked = e.target.checked;
+            state.selected[it.id].checked = checked;
+            state.selected[it.id].qty = checked ? it.def : 0;
+            if (qtyEl) qtyEl.value = state.selected[it.id].qty;
+            updateAll();
+          });
+
+          if (qtyEl) {
+            qtyEl.addEventListener('input', (e) => {
+              const val = Math.max(0, Number(e.target.value) || 0);
+              state.selected[it.id].qty = val;
+              state.selected[it.id].checked = val > 0;
+              chk.checked = val > 0;
+              updateAll();
+            });
+          }
+        });
+      }
+
+      function syncInputsFromState() {
+        PRESETS[state.preset].items.forEach((it) => {
+          const st = state.selected[it.id] || { checked: false, qty: 0 };
+          const chk = document.getElementById('chk_' + it.id);
+          const qtyEl = document.getElementById('qty_' + it.id);
+          if (chk) chk.checked = st.checked;
+          if (qtyEl) qtyEl.value = st.qty;
+        });
+      }
+
+      function updateAll() {
+        const m = getMult();
+        const cityInfo = CITIES[state.city];
+        const presetInfo = PRESETS[state.preset];
+
+        // Update LFT Floor Tile Format Segmented Buttons
+        if (presetInfo.hasFormatToggle) {
+          const btn12 = document.getElementById('fmtBtn12x24');
+          const btn24 = document.getElementById('fmtBtn24x48');
+          const is24 = state.floorFormat === '24x48';
+          btn12.className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (!is24
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-sm'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          btn24.className = 'px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ' + (is24
+            ? 'bg-amber-500/20 border-amber-400 text-amber-200 shadow-sm'
+            : 'bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-500');
+          document.getElementById('fmtRate12x24').textContent = '$' + (9 * m).toFixed(m === 1 ? 0 : 2);
+          document.getElementById('fmtRate24x48').textContent = '$' + (13 * m).toFixed(m === 1 ? 0 : 2);
+        }
+
+        let total = 0;
+        let selectedCount = 0;
+        const quoteItems = [];
+
+        presetInfo.items.forEach((it) => {
+          const st = state.selected[it.id] || { checked: false, qty: 0 };
+          const baseRate = getItemBaseRate(it);
+          const cost = st.checked
+            ? (it.unit === 'flat' ? baseRate * m : st.qty * baseRate * m)
+            : 0;
+          total += cost;
+          if (st.checked) selectedCount += 1;
+
+          // Keep dynamic LFT floor tile label & rate synced
+          if (it.dynamicFloorRate) {
+            const fmtLabel = state.floorFormat === '24x48' ? '24×48 in' : '12×24 in';
+            const lblEl = document.getElementById('label_' + it.id);
+            const rateEl = document.getElementById('rate_' + it.id);
+            if (lblEl) lblEl.textContent = 'LFT Floor Tile (' + fmtLabel + ')';
+            if (rateEl) rateEl.textContent = '$' + (baseRate * m).toFixed(2) + ' / sq. ft.';
+          } else if (it.unit !== 'flat') {
+            const rateEl = document.getElementById('rate_' + it.id);
+            if (rateEl) rateEl.textContent = '$' + (baseRate * m).toFixed(2) + ' / ' + it.unit;
+          }
+
+          const costEl = document.getElementById('cost_' + it.id);
+          if (costEl) costEl.textContent = fmt(cost);
+
+          const row = document.getElementById('row_' + it.id);
+          if (row) {
+            row.classList.remove('checked-amber', 'checked-rose', 'checked-cyan', 'checked-orange', 'checked-emerald');
+            if (st.checked) row.classList.add('checked-' + (it.accent || 'amber'));
+          }
+
+          if (st.checked) {
+            const itemTitle = it.dynamicFloorRate
+              ? 'LFT Floor Tile (' + (state.floorFormat === '24x48' ? '24x48 in' : '12x24 in') + ')'
+              : it.label;
+            const qtyDesc = it.unit === 'flat' ? '' : ' (' + st.qty + ' ' + it.unit + ')';
+            quoteItems.push('• ' + itemTitle + qtyDesc + ': ' + fmt(cost));
+          }
+        });
+
+        // Camp Badges
+        document.getElementById('camp1Badge').classList.toggle('hidden', cityInfo.camp === 2);
+        document.getElementById('camp2Controls').classList.toggle('hidden', cityInfo.camp === 1);
+        document.getElementById('camp2Controls').classList.toggle('flex', cityInfo.camp === 2);
+        document.getElementById('camp2BadgeVal').textContent = state.camp2Mult.toFixed(2);
+
+        // Price & HUD
+        document.getElementById('totalPrice').textContent = fmt(total);
+        document.getElementById('selectedCountBadge').textContent = selectedCount + ' позицій';
+        const fmtNote = presetInfo.hasFormatToggle ? ' • ' + (state.floorFormat === '24x48' ? '24×48 in' : '12×24 in') : '';
+        document.getElementById('campNote').textContent = cityInfo.name + ' • Camp ' + cityInfo.camp + ' (x' + m.toFixed(2) + ') • ' + presetInfo.name + fmtNote;
+
+        document.getElementById('viewportTitle').textContent = presetInfo.name;
+        document.getElementById('viewportCityPill').textContent = state.city + ' x' + m.toFixed(2);
+        document.getElementById('viewportShellBadge').textContent = selectedCount === 0 ? 'Чорнова кімната ($0)' : 'Активно шарів: ' + selectedCount;
+        document.getElementById('viewportSubtitle').textContent = selectedCount === 0
+          ? 'Порожня чорнова оболонка — оберіть роботи зліва, щоб додати шари у 3D'
+          : 'Обертайте 3D-модель та використовуйте вибух-схему для демонстрації шарів клієнту';
+
+        // Legend
+        document.getElementById('legThinset').style.display = isOn('thinset') ? 'flex' : 'none';
+        document.getElementById('legGoBoard').style.display = isOn('wp') ? 'flex' : 'none';
+        document.getElementById('legRedGard').style.display = isOn('wp') ? 'flex' : 'none';
+        document.getElementById('legHeat').style.display = (isOn('heat') || isOn('ditra')) ? 'flex' : 'none';
+        const anyTile = isOn('wallTile') || isOn('mosaic') || isOn('backsplashTile') || isOn('floorTile') || isOn('fireplaceTile');
+        document.getElementById('legTile').style.display = anyTile ? 'flex' : 'none';
+
+        // Client Quote Text (EN)
+        const lines = [
+          'Supplax Tile Installer — Project Estimate (Labor Only)',
+          'City: ' + cityInfo.name,
+          'Project: ' + presetInfo.name + (presetInfo.hasFormatToggle ? ' (' + (state.floorFormat === '24x48' ? '24x48 in' : '12x24 in') + ')' : ''),
+          '----------------------------------------',
+        ];
+        if (quoteItems.length === 0) {
+          lines.push('(No work items selected yet — select items on the left to build your quote)');
+        } else {
+          quoteItems.forEach((l) => lines.push(l));
+        }
+        lines.push('----------------------------------------');
+        lines.push('Total Estimate (Labor Only): ' + fmt(total));
+        if (isOn('heat')) {
+          lines.push('Note: Heated floor electrical hookup & thermostat wiring must be completed separately by a licensed electrician.');
+        }
+        lines.push('\nStandard Curing Times:');
+        lines.push('• Light foot traffic: 24 hours');
+        lines.push('• Water exposure / heavy use: 72 hours');
+        document.getElementById('quotePreview').textContent = lines.join('\n');
+
+        try {
+          rebuild3D();
+        } catch (err) {
+          console.error('3D rebuild error:', err);
+        }
+      }
+
+      function switchPreset(key) {
+        state.preset = key;
+        if (PRESETS[key].hasFormatToggle) {
+          state.floorFormat = PRESETS[key].defaultFormat || '24x48';
+        }
+        resetSelectedToZero();
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.preset === key);
+        });
+        renderWorkList();
+        syncInputsFromState();
+        updateAll();
+        resetCamera();
+      }
+
+      window.onload = function () {
+        try {
+          init3D();
+        } catch (err) {
+          console.error('3D init error:', err);
+        }
+
+        document.getElementById('citySelect').addEventListener('change', (e) => {
+          state.city = e.target.value;
+          updateAll();
+        });
+        document.getElementById('camp2Slider').addEventListener('input', (e) => {
+          state.camp2Mult = Number(e.target.value);
+          document.getElementById('camp2Input').value = state.camp2Mult.toFixed(2);
+          updateAll();
+        });
+        document.getElementById('camp2Input').addEventListener('input', (e) => {
+          state.camp2Mult = Math.max(1.0, Math.min(2.5, Number(e.target.value) || 1.35));
+          document.getElementById('camp2Slider').value = Math.min(1.6, Math.max(1.15, state.camp2Mult));
+          updateAll();
+        });
+
+        document.getElementById('fmtBtn12x24').addEventListener('click', () => {
+          state.floorFormat = '12x24';
+          updateAll();
+        });
+        document.getElementById('fmtBtn24x48').addEventListener('click', () => {
+          state.floorFormat = '24x48';
+          updateAll();
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchPreset(btn.dataset.preset));
+        });
+
+        document.getElementById('resetZeroBtn').addEventListener('click', () => {
+          resetSelectedToZero();
+          syncInputsFromState();
+          updateAll();
+        });
+
+        document.getElementById('typicalSetBtn').addEventListener('click', () => {
+          resetSelectedToZero();
+          PRESETS[state.preset].items.forEach((it) => {
+            if (it.typical) {
+              state.selected[it.id] = { checked: true, qty: it.def };
+            }
+          });
+          syncInputsFromState();
+          updateAll();
+        });
+
+        document.getElementById('explodeSlider').addEventListener('input', (e) => {
+          state.explode = Number(e.target.value);
+          document.getElementById('explodeVal').textContent = state.explode + '%';
+          document.getElementById('explodeToggleBtn').textContent = state.explode > 50 ? 'Скласти' : 'Розкрити';
+          applyExplodeOffsets();
+        });
+
+        document.getElementById('explodeToggleBtn').addEventListener('click', () => {
+          state.explode = state.explode > 50 ? 0 : 100;
+          document.getElementById('explodeSlider').value = state.explode;
+          document.getElementById('explodeVal').textContent = state.explode + '%';
+          document.getElementById('explodeToggleBtn').textContent = state.explode > 50 ? 'Скласти' : 'Розкрити';
+          applyExplodeOffsets();
+        });
+
+        document.getElementById('resetCamBtn').addEventListener('click', resetCamera);
+
+        document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+          const ta = document.createElement('textarea');
+          ta.value = document.getElementById('quotePreview').textContent;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            const t = document.getElementById('toast');
+            t.classList.remove('hidden');
+            t.classList.add('toast-active');
+            setTimeout(() => {
+              t.classList.add('hidden');
+              t.classList.remove('toast-active');
+            }, 2200);
+          } finally {
+            document.body.removeChild(ta);
+          }
+        });
+
+        // Initial Render: Empty Bare Shell ($0)
+        switchPreset('shower');
+      };
+    })();
+  </script>
+</body>
+</html>
